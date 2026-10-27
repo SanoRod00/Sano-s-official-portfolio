@@ -4,6 +4,11 @@ export const projects = [
     slug: "sharijavuba",
     title: "SharijaVuba",
     hackathonLabel: "EjoLabs 2026, winning team",
+    previewOutcome:
+      "Riders can join the battery-swap queue from the road; a concurrency test reproduces duplicate calls to the same rider.",
+    previewImageAlt: "SharijaVuba rider queue and station dashboard interfaces",
+    role:
+      "Found and fixed a race where concurrent requests could call the same rider twice; wrote a reproducing concurrency test.",
     tagline:
       "Append-only event log as the single source of truth for a battery swap queue, with a derived cache rebuilt from it for fast reads.",
     description:
@@ -42,6 +47,10 @@ export const projects = [
     slug: "polyvoice",
     title: "PolyVoice",
     hackathonLabel: "2026 CodeXtreme Hackathon, submitted as Bridgely",
+    previewOutcome:
+      "One live call brings Deaf, Blind, and hearing users together with speech captions and sign-language recognition.",
+    previewImageAlt: "Sign-language alphabet reference image in the PolyVoice project assets",
+    previewImageFit: "contain",
     hackathonUrl: "https://codextreme26.devpost.com/",
     statusBadge: "In Development",
     role: "Product Lead & Co-Founder / Pitch",
@@ -146,6 +155,9 @@ export const projects = [
     id: "beatsapp",
     slug: "beatsapp",
     title: "ORISHA",
+    previewOutcome:
+      "African producers can sell beats, and artists can buy and license them in one marketplace.",
+    previewImageAlt: "ORISHA music marketplace interface",
     tagline: "Africa's beat marketplace for producers, artists, and freestylers",
     description:
       "A full-stack marketplace where African music producers sell beats and artists buy them — with automatic licensing, mobile money payments, crypto (USDC/USDT), ACRCloud copyright protection, and in-browser vocal recording for freestylers.",
@@ -243,5 +255,27 @@ export const projects = [
     ],
     results:
       "Deployed as a summative project — a fully functional budgeting tool that demonstrates responsive UI skills and real-world application design for student financial management.",
+  },
+];
+
+export const secondaryProjects = [
+  {
+    title: "EBMClear",
+    summary:
+      "Receipt compliance service that surfaces uncertainty instead of guessing when it cannot read a field; includes schema validation and documented two-node load-balanced deployment.",
+    stack: ["Node.js", "PostgreSQL", "OCR"],
+  },
+  {
+    title: "Bridgely",
+    summary:
+      "Connects Deaf, Blind, and hearing users in one live call; pitched at CodeXtreme Ingenious Hackathon.",
+    role: "Project Lead and Co-Founder",
+    stack: ["Flutter", "Node.js", "Express", "Twilio WebRTC"],
+    detailPath: "/projects/polyvoice",
+  },
+  {
+    title: "Smart Irrigation System",
+    summary: "Simulated the circuit before wiring the hardware.",
+    stack: ["Arduino Mega 2560", "Tinkercad"],
   },
 ];
