@@ -3,7 +3,11 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects } from "@/data/projects";
 
-const featuredProjects = projects.slice(0, 4);
+const featuredProjects = [
+  projects.find((project) => project.id === "sharijavuba"),
+  projects.find((project) => project.id === "polyvoice"),
+  projects.find((project) => project.id === "beatsapp"),
+].filter(Boolean);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -30,7 +34,7 @@ export const Projects = () => {
       </motion.header>
 
       <motion.div
-        className="grid gap-7 sm:grid-cols-2"
+        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         variants={stagger}
         initial="hidden"
         whileInView="visible"

@@ -11,10 +11,10 @@ export const Home = () => {
     <>
       <SEO title="Home" />
       <Hero />
+      <Projects />
+      <Experience />
       <About />
       <Skills />
-      <Experience />
-      <Projects />
       <Contact />
     </>
   );

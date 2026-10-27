@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --font-syne: "Syne", sans-serif;
@@ -291,7 +291,7 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Floating universe — 8 drift variants */
+  /* Floating universe â€” 8 drift variants */
   @keyframes float-1 {
     0%,100% { transform: translate(0px,0px) rotate(0deg); }
     25% { transform: translate(12px,-20px) rotate(4deg); }
@@ -354,505 +354,218 @@
   }
 }
 
-/* --- Hero: design system tokens ------------------------------------------ */
+/* --- Portfolio hero ------------------------------------------------------ */
 
-.hero {
-  /* Spacing scale. Nothing in this section may use a value outside it. */
-  --sp-1: 4px;
-  --sp-2: 8px;
-  --sp-3: 12px;
-  --sp-4: 16px;
-  --sp-6: 24px;
-  --sp-8: 32px;
-  --sp-12: 48px;
-  --sp-16: 64px;
-  --sp-24: 96px;
-
-  /* Radius scale */
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 20px;
-  --r-pill: 999px;
-  --r-circle: 50%;
-
-  /* Shadow scale. Only two remain: one for things that genuinely sit above
-     something (the photo over the accent circle), one for the raised button. */
-  --sh-button: 0 8px 24px -16px rgba(26, 23, 20, 0.28);
-  --sh-lifted: 0 18px 40px -24px rgba(26, 23, 20, 0.4);
-
-  /* Type scale: exactly five steps */
-  --t-display: clamp(2rem, 6.4vw, 4rem);
-  --t-lead: clamp(1.0625rem, 1.6vw, 1.375rem);
-  --t-body: 1rem;
-  --t-label: 0.875rem;
-  --t-caption: 0.75rem;
-
-  /* Grid. Narrowed from 68rem now that nothing flanks the portrait, so the
-     composition reads as deliberately centred rather than sparse. */
-  --container: 60rem;
-  --gutter: var(--sp-6);
-
-  /* Geometry: circle, photo and badge all derive from this one value */
-  --stage: clamp(272px, 38vw, 400px);
-  --photo-d: calc(var(--stage) * 0.78);
-  --badge-d: calc(var(--stage) * 0.28);
-  /* Badge centre rides a ring whose radius clears the circle edge by --sp-6 */
-  --badge-r: calc(var(--stage) * 0.5 + var(--sp-6) + var(--badge-d) * 0.5);
-
-  /* Named micro-values, so no bare magic numbers appear in rules below.
-     --optic-* compensate for a glyph's visual centre, not for layout. */
-  --optic-1: 1px;
-  --hairline: 1px;
-  --lift: 2px;
-
-  --nav-h: 88px;
-
-  /* Palette: one accent, four resting uses (circle, name, button arrow,
-     band separators) plus the focus ring as a transient state. */
-  --cream: #faf7f2;
-  --ink: #1a1714;
-  --muted: #6b625a;
-  --accent: #c63a1e;
-  --accent-on: #faf7f2;
-  --line: #e0d8cd;
-
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: calc(var(--nav-h) * -1);
-  padding-top: calc(var(--nav-h) + var(--sp-16));
-  background: var(--cream);
-  color: var(--ink);
-  font-size: var(--t-body);
+.portfolio-hero {
+  color: var(--color-foreground);
+  padding: clamp(2rem, 5vw, 4.5rem) 0 2rem;
 }
 
-.dark .hero {
-  --cream: #17130f;
-  --ink: #f5efe8;
-  --muted: #a99c90;
-  --accent: #ff7a5c;
-  --accent-on: #17130f;
-  --line: #362e27;
-  --sh-button: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
-  --sh-lifted: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+.portfolio-hero__inner {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
 }
 
-/* --- Grid ---------------------------------------------------------------- */
-
-.hero__grid {
-  position: relative;
-  z-index: 1;
+.portfolio-hero__main {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.75rem);
 }
 
-.hero__col {
-  grid-column: 1 / -1;
-  text-align: center;
+.portfolio-hero__identity {
+  margin: 0 0 1.1rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
 }
 
-/* --- Headline: per-character reveal -------------------------------------- */
+.portfolio-hero__identity span {
+  padding-inline: 0.2rem;
+  color: var(--color-accent);
+}
 
-.hero__title {
+.portfolio-hero h1 {
+  max-width: 11ch;
   margin: 0;
   font-family: "Syne", "Segoe UI", sans-serif;
+  font-size: clamp(3rem, 5.45vw, 5.1rem);
   font-weight: 800;
-  font-size: var(--t-display);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  color: var(--ink);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
-@media (min-width: 900px) {
-  .hero__title {
-    white-space: nowrap;
-  }
+.portfolio-hero__subline {
+  max-width: 38ch;
+  margin: 1.25rem 0 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
 }
 
-/* Words break; characters inside a word never do. */
-.hero__word {
-  display: inline-block;
-  white-space: nowrap;
+.portfolio-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.65rem;
 }
 
-/* Laid out at full width from the first frame, so revealing them shifts
-   nothing. Runs once on mount: there is no scroll trigger and no loop. */
-.hero__char {
-  display: inline-block;
-  animation: hero-char 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.portfolio-hero__action {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.hero__char--accent {
-  color: var(--accent);
+.portfolio-hero__action--primary {
+  border-color: var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--color-background);
 }
 
-@keyframes hero-char {
-  from {
-    opacity: 0;
-    transform: translateY(var(--sp-2));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.portfolio-hero__action--primary:hover {
+  background: color-mix(in srgb, var(--color-foreground) 84%, var(--color-primary));
 }
 
-.hero__subline {
-  margin: var(--sp-4) auto 0;
-  max-width: 46ch;
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  color: var(--muted);
+.portfolio-hero__action--secondary {
+  background: var(--color-surface);
+  color: var(--color-foreground);
 }
 
-/* --- Stage: circle and photo share one centre ---------------------------- */
+.portfolio-hero__action--secondary:hover {
+  border-color: var(--color-foreground);
+}
 
-.hero__stage {
+.portfolio-hero__visual {
   position: relative;
-  width: var(--stage);
-  height: var(--stage);
-  margin: var(--sp-8) auto 0;
+  min-width: 0;
+  margin: 0;
 }
 
-.hero__circle,
-.hero__photo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: var(--r-circle);
+.portfolio-hero__visual-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  margin-bottom: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.82rem;
 }
 
-.hero__circle {
-  width: var(--stage);
-  height: var(--stage);
-  background: var(--accent);
+.portfolio-hero__visual-caption strong {
+  color: var(--color-foreground);
+  font-size: 1rem;
 }
 
-.hero__photo {
-  width: var(--photo-d);
-  height: var(--photo-d);
-  overflow: hidden;
-  background: color-mix(in srgb, var(--ink) 8%, var(--cream));
-  box-shadow: var(--sh-lifted);
-}
-
-.hero__photo img {
+.portfolio-hero__project-image {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 14%, transparent);
+  border-radius: 0.65rem;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+
+.portfolio-hero__portrait {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: clamp(3.25rem, 7vw, 5rem);
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--color-surface);
+  border-radius: 0.4rem;
   object-fit: cover;
   object-position: 50% 12%;
 }
 
-/* --- Badge --------------------------------------------------------------- */
-
-.hero__badge {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .hero__badge {
-    display: grid;
-    place-items: center;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--badge-d);
-    height: var(--badge-d);
-    /* 30deg on the clearance ring: clears the circle radially by --sp-6 and
-       stays inside the stage's vertical span, so it cannot reach the subline. */
-    transform: translate(-50%, -50%)
-      translate(calc(var(--badge-r) * 0.866), calc(var(--badge-r) * -0.5));
-  }
-}
-
-.hero__badgeRing {
-  position: absolute;
-  inset: 0;
-  animation: hero-spin 20s linear infinite;
-}
-
-.hero__badgeRing text {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  fill: var(--ink);
-}
-
-.hero__badgeCore {
+.portfolio-hero__proof {
   display: grid;
-  place-items: center;
-  width: 52%;
-  height: 52%;
-  border-radius: var(--r-circle);
-  background: var(--ink);
-  color: var(--cream);
-}
-
-.hero__badgeCore svg {
-  /* optical: the toolbox body carries more mass than the handle */
-  transform: translateY(calc(var(--optic-1) * -1));
-}
-
-@keyframes hero-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* --- Actions ------------------------------------------------------------- */
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: var(--sp-3);
-  margin-top: var(--sp-12);
-}
-
-/* Both buttons share one box model, so heights and baselines match exactly. */
-.hero__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  height: var(--sp-12);
-  padding: 0 var(--sp-6);
-  border-radius: var(--r-pill);
-  border: var(--hairline) solid transparent;
-  font-size: var(--t-body);
-  font-weight: 600;
-  line-height: 1;
-  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
-}
-
-.hero__btn--primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--cream);
-  padding-right: var(--sp-2);
-  box-shadow: var(--sh-button);
-}
-
-.hero__btn--ghost {
-  background: transparent;
-  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
-  color: var(--ink);
-}
-
-.hero__btn:hover {
-  transform: translateY(calc(var(--lift) * -1));
-}
-
-.hero__btn--ghost:hover {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-}
-
-.hero__btnArrow {
-  display: grid;
-  place-items: center;
-  width: var(--sp-8);
-  height: var(--sp-8);
-  border-radius: var(--r-circle);
-  background: var(--accent);
-  color: var(--accent-on);
-}
-
-.hero__btnArrow svg {
-  /* optical: a diagonal arrow reads low-left inside a circle */
-  transform: translate(calc(var(--optic-1) * -1), var(--optic-1));
-}
-
-/* --- Stats + socials ----------------------------------------------------- */
-
-.hero__footer {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gutter);
-  row-gap: var(--sp-8);
-  align-items: center;
-  margin-top: var(--sp-16);
-}
-
-.hero__stats {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--sp-4) var(--sp-8);
-  margin: 0;
-  padding: var(--sp-4) var(--sp-6);
-  border: var(--hairline) solid var(--line);
-  border-radius: var(--r-lg);
-  background: color-mix(in srgb, var(--cream) 80%, #fff 20%);
-}
-
-.hero__socials {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  gap: var(--sp-2);
-  margin: 0;
-  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 0;
   list-style: none;
 }
 
-@media (min-width: 900px) {
-  .hero__stats {
-    grid-column: 1 / span 8;
-    justify-content: flex-start;
-  }
-
-  .hero__socials {
-    grid-column: 11 / span 2;
-    justify-content: flex-end;
-  }
-}
-
-.hero__stat {
+.portfolio-hero__proof li {
   display: flex;
-  flex-direction: column-reverse;
-  min-width: var(--sp-24);
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
-.hero__statValue {
-  margin: 0;
-  font-family: "Syne", "Segoe UI", sans-serif;
-  font-size: var(--t-lead);
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--ink);
+.portfolio-hero__proof strong {
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
 }
 
-.hero__statLabel {
-  margin: var(--sp-1) 0 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--t-caption);
-  letter-spacing: 0.04em;
-  color: var(--muted);
+.portfolio-hero__proof span {
+  max-width: 34ch;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
-.hero__statNote {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--t-caption);
-  color: var(--muted);
-  text-align: center;
-}
+@media (max-width: 760px) {
+  .portfolio-hero {
+    padding-top: 1.75rem;
+  }
 
-@media (min-width: 900px) {
-  .hero__statNote {
-    grid-column: 1 / span 8;
-    text-align: left;
+  .portfolio-hero__inner {
+    width: min(100% - 2rem, 40rem);
+  }
+
+  .portfolio-hero__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .portfolio-hero h1 {
+    max-width: 13ch;
+    font-size: clamp(2.65rem, 10.5vw, 4rem);
+    line-height: 1;
+  }
+
+  .portfolio-hero__subline {
+    margin-top: 0.85rem;
+  }
+
+  .portfolio-hero__actions {
+    margin-top: 1.15rem;
+  }
+
+  .portfolio-hero__proof {
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .portfolio-hero__proof span {
+    font-size: 0.72rem;
   }
 }
 
-.hero__social {
-  display: grid;
-  place-items: center;
-  width: var(--sp-12);
-  height: var(--sp-12);
-  border-radius: var(--r-circle);
-  border: var(--hairline) solid var(--line);
-  color: var(--ink);
-  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
-}
-
-.hero__social:hover {
-  transform: translateY(calc(var(--lift) * -1));
-  background: var(--ink);
-  color: var(--cream);
-}
-
-/* --- Capability band (static; replaced the scrolling marquee) ------------- */
-
-.hero__band {
-  position: relative;
-  z-index: 1;
-  margin-top: var(--sp-24);
-  background: var(--ink);
-  padding: var(--sp-3) var(--gutter);
-}
-
-.dark .hero__band {
-  background: #221b16;
-}
-
-.hero__bandList {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--sp-2) var(--sp-4);
-  max-width: var(--container);
-  margin: 0 auto;
-  font-size: var(--t-label);
-  font-weight: 600;
-  color: var(--cream);
-}
-
-.dark .hero__bandList {
-  color: #f5efe8;
-}
-
-.hero__bandItem {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-4);
-}
-
-.hero__star {
-  color: var(--accent);
-}
-
-/* --- Load-in ------------------------------------------------------------- */
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(var(--sp-4));
+@media (max-width: 420px) {
+  .portfolio-hero__proof {
+    gap: 0.5rem;
   }
-  to {
-    opacity: 1;
-    transform: none;
+
+  .portfolio-hero__proof strong {
+    font-size: 0.95rem;
   }
-}
 
-.hero [data-reveal] {
-  animation: hero-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* --- Focus + utilities --------------------------------------------------- */
-
-.hero a:focus-visible,
-.hero button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: var(--sp-1);
-  border-radius: var(--r-pill);
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.hero__srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  .portfolio-hero__proof span {
+    font-size: 0.67rem;
+  }
 }

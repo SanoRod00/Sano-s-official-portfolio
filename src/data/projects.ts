@@ -3,15 +3,13 @@ export const projects = [
     id: "sharijavuba",
     slug: "sharijavuba",
     title: "SharijaVuba",
-    hackathonLabel: "First place, Ejo Labs STP'26 Hackathon",
-    statusBadge: "In Development",
-    role: "Project lead & backend (team of 5)",
+    hackathonLabel: "EjoLabs 2026, winning team",
     tagline:
-      "A shared queue for electric moto battery swap stations in Kigali. Riders hold their place from the road and keep earning instead of standing at the station.",
+      "Append-only event log as the single source of truth for a battery swap queue, with a derived cache rebuilt from it for fast reads.",
     description:
       "A queue service for Kigali's shared electric moto battery swap stations. Riders join the line from the road and keep carrying passengers until they are called, through a Kinyarwanda-first interface backed by a queue state machine that never stalls on an absent rider.",
     heroImage: "/projects/sharijavuba.png",
-    categories: ["Node.js", "Express", "PostgreSQL"],
+    categories: ["Node.js", "Express", "PostgreSQL", "n8n"],
     liveUrl: "https://sharijavuba-backend.onrender.com",
     repoUrl: "https://github.com/SanoRod00/sharijavuba",
     problem:

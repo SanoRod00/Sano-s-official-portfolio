@@ -3,8 +3,8 @@ import { Clock3, Linkedin, Mail, MessageCircle } from "lucide-react";
 
 const contacts = [
   {
-    label: "sanorod00@gmail.com",
-    href: "mailto:sanorod00@gmail.com",
+    label: "sanorodrigue8@gmail.com",
+    href: "mailto:sanorodrigue8@gmail.com",
     icon: Mail,
   },
   {
