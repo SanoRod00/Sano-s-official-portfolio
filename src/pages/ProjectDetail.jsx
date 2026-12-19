@@ -14,7 +14,7 @@ export const ProjectDetail = () => {
 
   return (
     <>
-      <SEO title={project.title} description={project.description} image={project.heroImage} />
+      <SEO path={`/projects/${project.slug}`} />
 
       <article className="section-shell section-spacing case">
         <Link to="/projects" className="back-link">

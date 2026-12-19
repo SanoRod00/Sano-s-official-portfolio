@@ -14,6 +14,7 @@ export const projects = [
     description:
       "Accessible guided tours for deaf, blind, autistic and deaf-blind visitors. Scan a QR code, choose sign language, audio, pictures, large captions or text, and follow the guide.",
     heroImage: "/projects/visitx.webp",
+    shareImage: "/share/visitx.jpg",
     heroImageAlt:
       "Three VisitX phone screens side by side: choosing a format, listening to a stop about the royal drum, and the reply cards for asking the guide.",
     categories: ["FastAPI", "React", "TypeScript", "Workpeg"],
