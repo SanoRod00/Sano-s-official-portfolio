@@ -1,5 +1,72 @@
 export const projects = [
   {
+    id: "visitx",
+    slug: "visitx",
+    title: "VisitX",
+    statusBadge: "Prototype",
+    role:
+      "Backend, live sync, audio guide and most of the Studio. Teta Aline designed and built the original visitor app screens; I later reworked them for phones. Built with AI coding tools (Claude Code and Codex) that I directed, reviewed and tested.",
+    cardRole: "Backend, live sync, audio guide, most of the Studio. With Teta Aline.",
+    tagline:
+      "Accessible guided tours that each visitor follows on their own phone, in the format that works for them.",
+    description:
+      "Accessible guided tours for deaf, blind, autistic and deaf-blind visitors. Scan a QR code, choose sign language, audio, pictures, large captions or text, and follow the guide.",
+    heroImage: "/projects/visitx.webp",
+    heroImageAlt:
+      "Three VisitX phone screens side by side: choosing a format, listening to a stop about the royal drum, and the reply cards for asking the guide.",
+    categories: ["FastAPI", "React", "TypeScript", "Workpeg"],
+    repoUrl: "https://github.com/SanoRod00/VISITX",
+    screenshots: [
+      "/projects/visitx-join.webp",
+      "/projects/visitx-format.webp",
+      "/projects/visitx-audio.webp",
+      "/projects/visitx-ask-guide.webp",
+      "/projects/visitx-end.webp",
+    ],
+    screenshotAlts: [
+      "Join screen with the heading Every visitor, every sense. Icons show the five formats, above a box for the tour code and a Join tour button.",
+      "Format screen asking How would you like to receive information? Tiles offer sign language, audio, picture guide, large captions and text. Audio is selected, and a calm mode switch sits below.",
+      "Audio view of stop 2 of 4, The royal drum, with a large pause button, the stop's text, a Follow the guide switch, and Back, Reply and Next buttons.",
+      "Ask your guide screen with reply cards: Yes, No, Please repeat, Please write it down, I need a break, Where is the toilet, I have a question, and Help outlined in red.",
+      "End screen saying Thank you for visiting, for the demo gorilla trekking briefing. It has an optional Good, Okay or Not good rating and a Back to home button.",
+    ],
+    problem:
+      "Most guided tours depend on hearing the guide and seeing what they point at. Deaf, blind and autistic visitors get left out. Deaf-blind visitors are left out twice.",
+    solution:
+      "VisitX lets a venue prepare a tour once and share it in five formats: sign language video, audio description, a picture guide, large captions and text. Visitors need no app and no account. Teta Aline and I built it as team VisitX for the Workpeg Kigali Tourism Hackathon, 11 to 12 December 2026.",
+    howItWorks: [
+      "The venue prepares and publishes the tour in a Workpeg Studio Peg.",
+      "Visitors scan a QR code or type the tour code, then choose a format.",
+      "The guide presses Next. Every phone is designed to follow in under a second.",
+      "Visitors can tap a reply card to ask for a break, a repeat or help.",
+    ],
+    features: [
+      "Five formats, which visitors can change at any time",
+      "Reply cards and typed messages to the guide",
+      "Know before you go page with noise, light and crowd levels",
+      "Calm mode with no motion or autoplay",
+      "Tours saved on the phone for use without internet",
+      "Polling fallback when the live stream drops",
+    ],
+    techStack: [
+      { name: "Workpeg Studio Peg (Python SDK) + Workpeg tables", icon: "🧩" },
+      { name: "FastAPI + SQLite", icon: "🐍" },
+      { name: "Server-Sent Events", icon: "📡" },
+      { name: "React + Vite + TypeScript PWA", icon: "⚛️" },
+      { name: "Signapse API (sign language video)", icon: "🤟" },
+      { name: "ffmpeg (clip compression)", icon: "🎞️" },
+    ],
+    results:
+      "VisitX is a working prototype. Its demo tours include a museum tour, set in a demo venue called Kigali Heritage Museum, and a gorilla trekking briefing.",
+    nextSteps: [
+      "Real sign-in with Workpeg accounts for guides and venues.",
+      "Kinyarwanda and French for audio, captions and text.",
+      "Rwandan Sign Language videos from human signers, not only an avatar.",
+      "Live captions from the guide's voice.",
+      "A small server with a fixed address, so the demo runs without my laptop.",
+    ],
+  },
+  {
     id: "sharijavuba",
     slug: "sharijavuba",
     title: "SharijaVuba",

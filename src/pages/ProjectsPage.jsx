@@ -43,7 +43,7 @@ export const ProjectsPage = () => {
               <div className="relative overflow-hidden rounded-t-[1.65rem]">
                 <img
                   src={project.heroImage}
-                  alt={project.title}
+                  alt={project.heroImageAlt ?? project.title}
                   width="820"
                   height="512"
                   loading="lazy"
@@ -64,8 +64,8 @@ export const ProjectsPage = () => {
                 </div>
 
                 {project.statusBadge && (
-                  <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-black/55 px-3 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-sm">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
+                  <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-[11px] font-semibold text-amber-950">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-950" />
                     {project.statusBadge}
                   </span>
                 )}
@@ -88,7 +88,7 @@ export const ProjectsPage = () => {
                       {project.role && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-medium text-muted">
                           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                          {project.role}
+                          {project.cardRole ?? project.role}
                         </span>
                       )}
                     </div>
