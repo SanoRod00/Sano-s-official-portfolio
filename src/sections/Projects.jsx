@@ -3,7 +3,7 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects } from "@/data/projects";
 
-const featuredProjects = projects.slice(0, 4);
+const featuredProjects = projects.filter((project) => project.id !== "visitx").slice(0, 4);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -68,8 +68,8 @@ export const Projects = () => {
               </div>
 
               {project.statusBadge && (
-                <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-black/55 px-3 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-sm">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
+                <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-[11px] font-semibold text-amber-950">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-950" />
                   {project.statusBadge}
                 </span>
               )}
