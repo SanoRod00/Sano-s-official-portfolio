@@ -29,7 +29,7 @@ export const ProjectDetail = () => {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{project.title}</h1>
             {project.statusBadge && (
-              <span className="rounded-full border border-amber-400/40 bg-amber-400/20 px-3 py-1 text-sm font-semibold text-amber-300">
+              <span className="rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-sm font-semibold text-amber-950">
                 {project.statusBadge}
               </span>
             )}
@@ -78,7 +78,7 @@ export const ProjectDetail = () => {
           <div className="photo-shell">
             <img
               src={project.heroImage}
-              alt={project.title}
+              alt={project.heroImageAlt ?? project.title}
               width="1320"
               height="840"
               className="photo-image aspect-[16/10]"
@@ -94,7 +94,7 @@ export const ProjectDetail = () => {
                 <div key={i} className="soft-card overflow-hidden">
                   <img
                     src={src}
-                    alt={`${project.title} screen ${i + 1}`}
+                    alt={project.screenshotAlts?.[i] ?? `${project.title} screen ${i + 1}`}
                     className="w-full object-cover"
                     loading="lazy"
                     decoding="async"
@@ -113,8 +113,30 @@ export const ProjectDetail = () => {
             <h2 className="mt-8 text-2xl font-bold md:text-3xl">Solution</h2>
             <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{project.solution}</p>
 
+            {project.howItWorks && (
+              <>
+                <h2 className="mt-8 text-2xl font-bold md:text-3xl">How it works</h2>
+                <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed text-muted md:text-lg">
+                  {project.howItWorks.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+              </>
+            )}
+
             <h2 className="mt-8 text-2xl font-bold md:text-3xl">Results</h2>
             <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{project.results}</p>
+
+            {project.nextSteps && (
+              <>
+                <h2 className="mt-8 text-2xl font-bold md:text-3xl">What's next</h2>
+                <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-muted md:text-lg">
+                  {project.nextSteps.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           <aside className="reveal space-y-6" style={{ animationDelay: "190ms" }}>
