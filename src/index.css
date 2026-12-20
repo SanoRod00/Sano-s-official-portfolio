@@ -1,4 +1,5 @@
-﻿@import "tailwindcss";
+/* Only scan src/, so reference folders never add classes to the build */
+@import "tailwindcss" source(".");
 
 @theme {
   --font-syne: "Syne", sans-serif;

@@ -1,0 +1,9 @@
+# Local design reference, never shipped
+unslop
+
+# A .vercelignore replaces .gitignore for CLI uploads, so repeat the private ones
+node_modules
+dist
+.env
+.env.local
+*.local

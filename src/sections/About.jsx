@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Award, Download, Users } from "lucide-react";
+import { Award, Users } from "lucide-react";
 
 const highlights = [
   {
@@ -88,13 +88,6 @@ export const About = () => {
           <motion.p className="text-lg leading-relaxed text-muted md:text-xl" variants={fadeUp}>
             Fullstack engineer from Kigali, Rwanda. I design intuitive interfaces, build scalable backends, and ship complete products, from idea to deployment.
           </motion.p>
-
-          <motion.div variants={fadeUp}>
-            <a href="/resume.pdf" download className="solid-btn">
-              <Download className="mr-2 h-4 w-4" />
-              Download Resume
-            </a>
-          </motion.div>
         </motion.div>
       </div>
     </section>
