@@ -53,7 +53,7 @@ export const ProjectsPage = () => {
                   {project.categories.slice(0, 2).map((cat) => (
                     <span
                       key={cat}
-                      className="rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-semibold text-foreground"
+                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground"
                     >
                       {cat}
                     </span>
@@ -61,7 +61,7 @@ export const ProjectsPage = () => {
                 </div>
 
                 {project.statusBadge && (
-                  <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-semibold text-foreground">
+                  <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground">
                     {project.statusBadge}
                   </span>
                 )}
@@ -71,18 +71,18 @@ export const ProjectsPage = () => {
               <div className="flex flex-col gap-3 p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
-                    <h2 className="text-xl font-bold leading-snug tracking-tight">
+                    <h2 className="text-xl font-medium leading-snug">
                       {project.title}
                     </h2>
 
                     <div className="mt-2 flex flex-wrap gap-2">
                       {project.event && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-xs font-medium text-primary">
                           {project.event}
                         </span>
                       )}
                       {project.role && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-1 text-[11px] font-medium text-muted">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-1 text-xs font-medium text-muted">
                           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                           {project.cardRole ?? project.role}
                         </span>

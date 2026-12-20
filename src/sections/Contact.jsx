@@ -31,7 +31,7 @@ export const Contact = () => {
           variants={fadeUp}
         >
           <h2 className="section-title">Contact</h2>
-          <p className="mt-4 text-base text-secondary md:text-lg">
+          <p className="mt-4 text-[0.9375rem] leading-6 text-secondary">
             Have a project or a role in mind? Email me or write to me on LinkedIn.
           </p>
         </motion.header>
@@ -50,7 +50,7 @@ export const Contact = () => {
                 href={item.href}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-base font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-muted md:text-lg"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-base font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-muted"
               >
                 <item.icon aria-hidden="true" size={16} />
                 {item.label}

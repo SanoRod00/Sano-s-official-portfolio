@@ -51,13 +51,13 @@ export const About = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.p className="text-lg leading-relaxed text-secondary" variants={fadeUp}>
+          <motion.p className="text-[0.9375rem] leading-6 text-secondary" variants={fadeUp}>
             I'm a full-stack developer from Rwanda. I build React interfaces, the Node.js and PostgreSQL backends behind them, and the data work around them, from first idea to deployment.
           </motion.p>
-          <motion.p className="text-lg leading-relaxed text-secondary" variants={fadeUp}>
+          <motion.p className="text-[0.9375rem] leading-6 text-secondary" variants={fadeUp}>
             Studying Software Engineering at African Leadership University, specialising in Machine Learning.
           </motion.p>
-          <motion.p className="text-lg leading-relaxed text-secondary" variants={fadeUp}>
+          <motion.p className="text-[0.9375rem] leading-6 text-secondary" variants={fadeUp}>
             I'm open to remote work.
           </motion.p>
         </motion.div>

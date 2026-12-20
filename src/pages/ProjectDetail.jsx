@@ -18,7 +18,7 @@ export const ProjectDetail = () => {
       <article className="section-shell section-spacing">
         <Link
           to="/projects"
-          className="mb-8 inline-flex items-center gap-2 text-base font-semibold text-secondary transition-colors duration-200 hover:text-foreground md:text-lg"
+          className="mb-8 inline-flex items-center gap-2 text-base font-medium text-secondary transition-colors duration-200 hover:text-foreground"
         >
           <ArrowLeft aria-hidden="true" size={16} />
           All projects
@@ -26,25 +26,25 @@ export const ProjectDetail = () => {
 
         <header className="mb-12 reveal space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{project.title}</h1>
+            <h1 className="text-4xl font-medium leading-tight">{project.title}</h1>
             {project.statusBadge && (
-              <span className="rounded-full border border-border bg-surface px-3 py-1 text-sm font-semibold text-foreground">
+              <span className="rounded-full border border-border bg-surface px-3 py-1 text-sm font-medium text-foreground">
                 {project.statusBadge}
               </span>
             )}
           </div>
 
           {project.event && (
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+            <p className="text-sm font-medium text-primary">
               {project.event}
             </p>
           )}
 
           {project.role && (
-            <p className="text-base text-secondary">Role: <span className="font-semibold text-foreground">{project.role}</span></p>
+            <p className="text-base text-secondary">Role: <span className="font-medium text-foreground">{project.role}</span></p>
           )}
 
-          <p className="text-lg leading-relaxed text-secondary md:text-2xl">{project.tagline}</p>
+          <p className="text-lg leading-7 text-secondary">{project.tagline}</p>
 
           <div className="flex flex-wrap gap-3 pt-2">
             {project.devpostUrl ? (
@@ -89,7 +89,7 @@ export const ProjectDetail = () => {
 
         {project.screenshots && project.screenshots.length > 0 && (
           <div className="reveal mb-12">
-            <h2 className="mb-6 text-2xl font-bold md:text-3xl">Screens</h2>
+            <h2 className="mb-6 text-xl font-medium">Screens</h2>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
               {project.screenshots.map((src, i) => (
                 <div key={i} className="soft-card overflow-hidden">
@@ -108,16 +108,16 @@ export const ProjectDetail = () => {
 
         <div className="grid gap-8 lg:grid-cols-[1fr_0.95fr]">
           <section className="reveal soft-card p-6 md:p-8" style={{ animationDelay: "100ms" }}>
-            <h2 className="text-2xl font-bold md:text-3xl">Problem</h2>
-            <p className="mt-4 text-base leading-relaxed text-secondary md:text-lg">{project.problem}</p>
+            <h2 className="text-xl font-medium">Problem</h2>
+            <p className="mt-4 text-[0.9375rem] leading-6 text-secondary">{project.problem}</p>
 
-            <h2 className="mt-8 text-2xl font-bold md:text-3xl">Solution</h2>
-            <p className="mt-4 text-base leading-relaxed text-secondary md:text-lg">{project.solution}</p>
+            <h2 className="mt-8 text-xl font-medium">Solution</h2>
+            <p className="mt-4 text-[0.9375rem] leading-6 text-secondary">{project.solution}</p>
 
             {project.howItWorks && (
               <>
-                <h2 className="mt-8 text-2xl font-bold md:text-3xl">How it works</h2>
-                <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed text-secondary md:text-lg">
+                <h2 className="mt-8 text-xl font-medium">How it works</h2>
+                <ol className="mt-4 list-decimal space-y-2 pl-6 text-[0.9375rem] leading-6 text-secondary">
                   {project.howItWorks.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -125,13 +125,13 @@ export const ProjectDetail = () => {
               </>
             )}
 
-            <h2 className="mt-8 text-2xl font-bold md:text-3xl">Results</h2>
-            <p className="mt-4 text-base leading-relaxed text-secondary md:text-lg">{project.results}</p>
+            <h2 className="mt-8 text-xl font-medium">Results</h2>
+            <p className="mt-4 text-[0.9375rem] leading-6 text-secondary">{project.results}</p>
 
             {project.nextSteps && (
               <>
-                <h2 className="mt-8 text-2xl font-bold md:text-3xl">What's next</h2>
-                <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-secondary md:text-lg">
+                <h2 className="mt-8 text-xl font-medium">What's next</h2>
+                <ul className="mt-4 list-disc space-y-2 pl-6 text-[0.9375rem] leading-6 text-secondary">
                   {project.nextSteps.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -142,10 +142,10 @@ export const ProjectDetail = () => {
 
           <aside className="reveal space-y-6" style={{ animationDelay: "190ms" }}>
             <section className="soft-card p-6">
-              <h3 className="text-xl font-bold md:text-2xl">Tech stack</h3>
+              <h3 className="text-lg font-medium">Tech stack</h3>
               <ul className="mt-4 space-y-2">
                 {project.techStack.map((tech) => (
-                  <li key={tech.name} className="text-base text-secondary md:text-lg">
+                  <li key={tech.name} className="text-[0.9375rem] leading-6 text-secondary">
                     {tech.name}
                   </li>
                 ))}
@@ -153,10 +153,10 @@ export const ProjectDetail = () => {
             </section>
 
             <section className="soft-card p-6">
-              <h3 className="text-xl font-bold md:text-2xl">Features</h3>
+              <h3 className="text-lg font-medium">Features</h3>
               <ul className="mt-4 space-y-2">
                 {project.features.map((feature) => (
-                  <li key={feature} className="text-base text-secondary md:text-lg">
+                  <li key={feature} className="text-[0.9375rem] leading-6 text-secondary">
                     {feature}
                   </li>
                 ))}
@@ -165,11 +165,11 @@ export const ProjectDetail = () => {
 
             {project.plannedFeatures && (
               <section className="soft-card p-6">
-                <h3 className="text-xl font-bold md:text-2xl">Planned</h3>
+                <h3 className="text-lg font-medium">Planned</h3>
                 <p className="mt-2 text-base text-secondary">Not built yet</p>
                 <ul className="mt-4 space-y-2">
                   {project.plannedFeatures.map((feature) => (
-                    <li key={feature} className="text-base text-secondary md:text-lg">{feature}</li>
+                    <li key={feature} className="text-[0.9375rem] leading-6 text-secondary">{feature}</li>
                   ))}
                 </ul>
               </section>

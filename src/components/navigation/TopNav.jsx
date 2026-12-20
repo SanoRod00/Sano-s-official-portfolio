@@ -83,7 +83,7 @@ export const TopNav = () => {
       >
         <Link
           to="/"
-          className="inline-flex items-center rounded-full px-3 py-1 text-base font-extrabold tracking-tight md:text-lg"
+          className="inline-flex items-center rounded-full px-3 py-1 text-base font-medium"
         >
           Sano Rodrigue
         </Link>
@@ -96,10 +96,10 @@ export const TopNav = () => {
                 key={item.id}
                 to={toSection(item.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-full px-3 py-1 text-sm tracking-[0.01em] transition-colors duration-200 ${
+                className={`rounded-full px-3 py-1 text-sm transition-colors duration-200 ${
                   isActive
-                    ? "font-bold text-foreground"
-                    : "font-medium text-secondary hover:text-foreground"
+                    ? "font-medium text-foreground"
+                    : "font-normal text-secondary hover:text-foreground"
                 }`}
               >
                 {item.label}
@@ -118,7 +118,7 @@ export const TopNav = () => {
             {theme === "dark" ? <Sun aria-hidden="true" size={16} /> : <Moon aria-hidden="true" size={16} />}
           </button>
 
-          <Link to={toSection("contact")} className="hidden md:inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/85">
+          <Link to={toSection("contact")} className="hidden md:inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors duration-200 hover:bg-foreground/85">
             Hire me
           </Link>
 
@@ -149,7 +149,7 @@ export const TopNav = () => {
           <Link
             to={toSection("contact")}
             onClick={() => setIsOpen(false)}
-            className="mt-1 w-full justify-center inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/85"
+            className="mt-1 w-full justify-center inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors duration-200 hover:bg-foreground/85"
           >
             Hire me
           </Link>
