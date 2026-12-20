@@ -13,7 +13,7 @@ export const ProjectsPage = () => (
       <h1 className="section-title">Projects</h1>
       <ul className="ledger">
         {projects.map((project) => (
-          <ProjectRow key={project.id} project={project} text={project.description} as="h2" />
+          <ProjectRow key={project.id} project={project} text={project.description} titleTag="h2" />
         ))}
       </ul>
     </section>

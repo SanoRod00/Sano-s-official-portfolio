@@ -13,7 +13,10 @@
   --color-border: color-mix(in srgb, #1f1b16 10%, transparent);
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
-  --radius: 1.25rem;
+  --radius-tag: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-image: 0.75rem;
+  --radius-panel: 1rem;
 }
 
 @layer base {
@@ -60,6 +63,16 @@
 
   button {
     cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
   }
 
   /* One icon set, one size, one stroke */
@@ -301,6 +314,10 @@
     margin-top: 0.75rem;
   }
 
+  .ledger__row--compact {
+    padding-block: 1.5rem;
+  }
+
   .ledger__body h3 {
     font-size: 1.125rem;
     font-weight: 500;
@@ -326,6 +343,8 @@
   }
 
   .ledger__image {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
@@ -374,6 +393,7 @@
   /* --- Buttons -------------------------------------------------------------- */
 
   .btn {
+    border-radius: var(--radius-control);
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -395,6 +415,22 @@
     border-color: var(--color-border);
     background: var(--color-surface-muted);
     color: var(--color-foreground);
+  }
+
+  .btn--primary:hover {
+    background: color-mix(in srgb, var(--color-primary) 88%, var(--color-foreground));
+  }
+
+  .btn--secondary:hover {
+    background: color-mix(in srgb, var(--color-surface-muted) 92%, var(--color-foreground));
+  }
+
+  .ledger__row--link:hover :is(h2, h3),
+  .lead-project:hover :is(h3, .read-more) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25rem;
   }
 
   .btn--small {
@@ -449,6 +485,7 @@
   }
 
   .site-nav__link {
+    border-radius: var(--radius-control);
     display: inline-flex;
     height: 2.25rem;
     align-items: center;
@@ -458,11 +495,19 @@
   }
 
   .site-nav__link:hover,
-  .site-nav__link[aria-current] {
+  .site-nav__link[aria-current],
+  .icon-btn:hover,
+  .back-link:hover {
     color: var(--color-foreground);
   }
 
+  .site-nav__link[aria-current],
+  .icon-btn:hover {
+    background: var(--color-surface-muted);
+  }
+
   .icon-btn {
+    border-radius: var(--radius-control);
     display: inline-flex;
     width: 2.25rem;
     height: 2.25rem;
@@ -543,6 +588,8 @@
 
   /* The file has empty bands above and below the two screens, so crop to them */
   .lead-project__image {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
     width: 100%;
     aspect-ratio: 1877 / 820;
     object-fit: cover;
@@ -597,6 +644,8 @@
   }
 
   .about__photo {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
@@ -665,6 +714,7 @@
   }
 
   .badge {
+    border-radius: var(--radius-tag);
     display: inline-block;
     border: 1px solid var(--color-border);
     background: var(--color-surface-muted);
@@ -674,6 +724,8 @@
   }
 
   .case-image {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
     width: 100%;
     max-height: 40rem;
     margin-bottom: 3rem;
@@ -689,6 +741,8 @@
   }
 
   .case-screens img {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
     width: 100%;
   }
 
