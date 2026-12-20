@@ -13,6 +13,7 @@
   --color-border: color-mix(in srgb, #1f1b16 10%, transparent);
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-tag: 0.25rem;
   --radius-control: 0.5rem;
   --radius-image: 0.75rem;
@@ -84,149 +85,11 @@
   }
 }
 
-@layer utilities {
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes pulse-soft {
-    0%,
-    100% {
-      transform: scale(1);
-      opacity: 0.65;
-    }
-
-    50% {
-      transform: scale(1.08);
-      opacity: 1;
-    }
-  }
-
-  @keyframes border-breathe {
-    0%,
-    100% {
-      opacity: 0.5;
-    }
-
-    50% {
-      opacity: 0.95;
-    }
-  }
-
-  @keyframes dot-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
-    }
-
-    50% {
-      transform: scale(1.4);
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
-    }
-  }
-
-  @keyframes badge-enter {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .reveal {
-    animation: fade-up 520ms ease both;
-  }
-
-  .pulse-soft {
-    animation: pulse-soft 4s ease-in-out infinite;
-  }
-
-  @keyframes kenburns {
-    0%   { transform: scale(1.0) translateX(0px); }
-    50%  { transform: scale(1.08) translateX(-12px); }
-    100% { transform: scale(1.0) translateX(0px); }
-  }
-
-  @keyframes breathe {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.92; }
-  }
-
-  .animate-kenburns {
-    animation: kenburns 14s ease-in-out infinite;
-  }
-
-  .animate-breathe {
-    animation: breathe 8s ease-in-out infinite;
-  }
-
-  @keyframes spin-ring {
-    to { transform: rotate(360deg); }
-  }
-
-  /* Floating universe â€” 8 drift variants */
-  @keyframes float-1 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    25% { transform: translate(12px,-20px) rotate(4deg); }
-    50% { transform: translate(-8px,-16px) rotate(-3deg); }
-    75% { transform: translate(10px,14px) rotate(6deg); }
-  }
-  @keyframes float-2 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    25% { transform: translate(-18px,14px) rotate(-6deg); }
-    50% { transform: translate(12px,22px) rotate(3deg); }
-    75% { transform: translate(-14px,-10px) rotate(-4deg); }
-  }
-  @keyframes float-3 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    33% { transform: translate(20px,-12px) rotate(8deg); }
-    66% { transform: translate(-16px,18px) rotate(-5deg); }
-  }
-  @keyframes float-4 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    25% { transform: translate(-10px,-24px) rotate(-7deg); }
-    50% { transform: translate(22px,-8px) rotate(5deg); }
-    75% { transform: translate(8px,20px) rotate(-3deg); }
-  }
-  @keyframes float-5 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    33% { transform: translate(-22px,10px) rotate(9deg); }
-    66% { transform: translate(14px,-18px) rotate(-6deg); }
-  }
-  @keyframes float-6 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    25% { transform: translate(16px,18px) rotate(-5deg); }
-    50% { transform: translate(-20px,8px) rotate(4deg); }
-    75% { transform: translate(6px,-22px) rotate(-8deg); }
-  }
-  @keyframes float-7 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    40% { transform: translate(-12px,24px) rotate(7deg); }
-    70% { transform: translate(18px,-14px) rotate(-4deg); }
-  }
-  @keyframes float-8 {
-    0%,100% { transform: translate(0px,0px) rotate(0deg); }
-    25% { transform: translate(24px,-6px) rotate(-9deg); }
-    50% { transform: translate(-6px,20px) rotate(5deg); }
-    75% { transform: translate(-18px,-16px) rotate(3deg); }
-  }
-
-  /* Pause all CSS drift animations when tab is hidden */
-  .float-paused * {
-    animation-play-state: paused !important;
+/* One curve, two durations: 160ms for feedback, 400ms for the one entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 
@@ -1160,5 +1023,43 @@
     .case-screens {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  /* --- Motion --------------------------------------------------------------- */
+
+  .btn,
+  .icon-btn,
+  .board__next,
+  .site-nav,
+  .site-nav__link,
+  .back-link {
+    transition-duration: 160ms;
+    transition-property: background-color, border-color, color, transform;
+    transition-timing-function: var(--ease);
+  }
+
+  .btn:active,
+  .icon-btn:active,
+  .board__next:active {
+    transform: scale(0.98);
+  }
+
+  .hero__main > *,
+  .hero__log {
+    animation: rise 400ms var(--ease) backwards;
+  }
+
+  .hero__visual {
+    animation-delay: 60ms;
+  }
+
+  .hero__log {
+    animation-delay: 120ms;
+  }
+
+  .site-nav__menu,
+  .plate,
+  .board__queue li {
+    animation: rise 200ms var(--ease) backwards;
   }
 }

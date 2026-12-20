@@ -8,10 +8,11 @@ export const ScrollToTop = () => {
         if (hash) {
             const element = document.getElementById(hash.replace("#", ""));
             if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
+                const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                element.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
             }
         } else {
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: "instant" });
         }
     }, [pathname, hash]);
 
