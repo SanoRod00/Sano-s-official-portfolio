@@ -8,7 +8,8 @@ export const Hero = () => (
         <h1 id="hero-title">Full-stack developer who stays with a problem until it works</h1>
         <p className="hero__subline">
           I'm Sano Rodrigue, based in Rwanda. I build web apps and backends with React, Node.js,
-          PostgreSQL and Python, and I'm studying Machine Learning at African Leadership University.
+          PostgreSQL and Python. Software Engineering student at African Leadership University,
+          specialising in Machine Learning.
         </p>
         <div className="btn-row">
           <a className="btn btn--primary" href="#projects">

@@ -222,6 +222,110 @@
     object-position: bottom;
   }
 
+  /* --- Events: one large photo, the others smaller beside it ---------------- */
+
+  .event {
+    display: grid;
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  /* A tall photo at full width would fill the screen, so it gets a narrower column */
+  .event--portrait {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 13.75rem);
+  }
+
+  .event__others {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .event__figure {
+    margin: 0;
+  }
+
+  .event__photo {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-image);
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    padding: 0;
+  }
+
+  .event__photo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .event__figure figcaption {
+    margin-top: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    margin: 0;
+    border: 0;
+    background: var(--color-background);
+    padding: 1rem;
+    color: var(--color-foreground);
+  }
+
+  .lightbox[open] {
+    display: grid;
+  }
+
+  .lightbox .icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .lightbox__close {
+    justify-self: end;
+  }
+
+  .lightbox__stage {
+    position: relative;
+  }
+
+  .lightbox__stage img {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-image);
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    margin: auto;
+  }
+
+  .lightbox__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lightbox__foot p {
+    flex: 1;
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
   .stack {
     display: flex;
     flex-wrap: wrap;
@@ -886,6 +990,10 @@
       gap: 2rem;
     }
 
+    .ledger__row--event {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .hero {
       justify-content: flex-start;
     }
@@ -984,6 +1092,16 @@
       grid-row: 2;
     }
 
+    .event,
+    .event--portrait {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event__others {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+
     .subsection {
       margin-top: 3rem;
     }
@@ -1045,6 +1163,7 @@
     animation-delay: 60ms;
   }
 
+  .lightbox,
   .site-nav__menu,
   .plate,
   .board__queue li {

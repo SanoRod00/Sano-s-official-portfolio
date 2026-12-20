@@ -13,11 +13,7 @@ export const About = () => (
       />
       <div className="about__text">
         <p>I take projects from first idea to deployment.</p>
-        <p>
-          Studying Software Engineering at African Leadership University, specialising in Machine
-          Learning.
-        </p>
-        <p>I'm open to remote work.</p>
+        <p>I'm focusing on Machine Learning in my degree, and I'm open to remote work.</p>
       </div>
     </div>
   </section>

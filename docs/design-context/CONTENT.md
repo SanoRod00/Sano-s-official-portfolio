@@ -39,7 +39,7 @@ Email: sanorodrigue8@gmail.com
   - Wrote Functional Requirements Documents for Website, CRM and Sales modules.
   - Traced a VAT misconfiguration that overstated one client's ledger by about
     9.9M RWF and wrote up the fix.
-- Web Developer, Uburiza Solution, Remote, Jan 2026 to [end month to confirm]
+- Web Developer, Uburiza Solution, Remote, Jan 2026 to Sep 2026
   - Developed and deployed production React, Node.js and PostgreSQL applications.
   - Owned releases, monitoring and iterative improvements.
 - ICT Instructor, Bridge TVET Program, Kigali, Mar 2026 to May 2026
@@ -66,8 +66,15 @@ Email: sanorodrigue8@gmail.com
 - Infrastructure: AWS EC2, Nginx, Linux administration, Git
 
 ## Hero
+- Subline: I'm Sano Rodrigue, based in Rwanda. I build web apps and backends with React, Node.js,
+  PostgreSQL and Python. Software Engineering student at African Leadership University, specialising in Machine Learning.
 - Headline: Full-stack developer who stays with a problem until it works
 - Do not use the words committed, dedicated, passionate or hardworking.
+
+## Events (photos, captions and alt text in src/data/events.js)
+- EjoLabs STP'26, Digital Transformation Center, Kigali, 2026-08-28
+- DevFest Kigali, CMU-Africa [date to confirm]
+- MLH hackathon [event name and date to confirm]
 
 ## Not to claim
 - Years of experience, reply times, or ORISHA as finished. ORISHA crypto payments,

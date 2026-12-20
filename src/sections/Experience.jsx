@@ -6,16 +6,15 @@ const roles = [
     location: "Odoo Silver Partner, Kigali",
     dates: "2026-07 to 2026-10",
     bullets: [
-      "Migrated 9,000+ records into Odoo with Python and pandas",
-      "Diagnosed failed imports and a VAT error of about 9.9M RWF",
-      "Designed a FICA/KYC module (design only) and scoped others",
+      "Migrated invoices, bills and contacts into Odoo for hotel and logistics clients, with Python imports that are safe to re-run",
+      "Traced failed imports to their causes, including a VAT setting that overstated a client ledger",
+      "Scoped Odoo CRM, Sales and Website modules in functional requirements documents",
     ],
   },
   {
     title: "Web Developer, Uburiza Solution",
     location: "Remote",
-    // Do not publish until the end month is confirmed
-    dates: "2026-01 to [end month]",
+    dates: "2026-01 to 2026-09",
     bullets: ["Built production web apps with React, Node.js and PostgreSQL"],
   },
   {

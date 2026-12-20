@@ -16,7 +16,7 @@ const pages = {
   "/": {
     title: `${SITE_NAME} | ${HEADLINE}`,
     description:
-      "I'm Sano Rodrigue, based in Rwanda. I build web apps and backends with React, Node.js, PostgreSQL and Python, and I'm studying Machine Learning at African Leadership University.",
+      "I'm Sano Rodrigue, based in Rwanda. I build web apps and backends with React, Node.js, PostgreSQL and Python. Software Engineering student at African Leadership University, specialising in Machine Learning.",
     ...defaultImage,
   },
   "/projects": {
