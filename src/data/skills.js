@@ -1,62 +1,27 @@
 export const skillCategories = [
   {
-    title: "Coding Languages",
-    wide: true,
-    skills: [
-      { name: "JavaScript",  value: 78 },
-      { name: "Python",      value: 72 },
-      { name: "C / C++",     value: 80 },
-      { name: "HTML / CSS",  value: 82 },
-      { name: "Bash / Linux",value: 73 },
-      { name: "SQL",         value: 65 },
-    ],
+    title: "Backend and data",
+    proof: "Row-level locks in SharijaVuba's queue",
+    skills: ["Node.js", "Express", "PostgreSQL", "REST APIs", "Concurrency control", "Data validation and migration with pandas and openpyxl"],
   },
   {
-    title: "Frameworks & Libraries",
-    wide: true,
-    skills: [
-      { name: "React",        value: 85 },
-      { name: "Express.js",   value: 70 },
-      { name: "Tailwind CSS", value: 74 },
-      { name: "Socket.IO",    value: 72 },
-      { name: "JWT / Auth",   value: 70 },
-      { name: "Flutter",      value: 60 },
-    ],
+    title: "Embedded and hardware",
+    proof: "Taught electronics at the Bridge TVET Program: PCB basics, Arduino and PLC logic",
+    skills: ["Arduino Mega 2560", "Raspberry Pi 3B", "Custom PCB design", "Tinkercad simulation", "PLC ladder logic", "Computer system architecture"],
   },
   {
-    title: "Product & Strategy",
-    skills: [
-      { name: "User Story Writing",  value: 78 },
-      { name: "Product Roadmapping", value: 75 },
-      { name: "Agile / Scrum",       value: 70 },
-      { name: "Figma / Prototyping", value: 68 },
-    ],
+    title: "AI and automation",
+    proof: "n8n sends SharijaVuba's queue messages, in Kinyarwanda translated with EjoChat",
+    skills: ["LLM APIs", "n8n workflows", "Edge AI coursework"],
   },
   {
-    title: "AI & Automation",
-    skills: [
-      { name: "Prompt Engineering",   value: 85 },
-      { name: "OpenAI / Claude APIs", value: 82 },
-      { name: "AI Workflow Design",   value: 80 },
-      { name: "Generative AI Tools",  value: 83 },
-    ],
+    title: "Infrastructure",
+    proof: "Owned releases and monitoring at Uburiza Solution",
+    skills: ["AWS EC2", "Nginx", "Linux administration", "Git"],
   },
   {
-    title: "Tools & Infrastructure",
-    skills: [
-      { name: "Git & GitHub",         value: 80 },
-      { name: "Node.js / REST APIs",  value: 72 },
-      { name: "Linux / AWS",          value: 74 },
-      { name: "WebSocket / Realtime", value: 70 },
-    ],
-  },
-  {
-    title: "Hardware & Embedded",
-    skills: [
-      { name: "Arduino / Raspberry Pi",   value: 88 },
-      { name: "Circuit Design (EasyEDA)", value: 80 },
-      { name: "PLC / Ladder Logic",       value: 75 },
-      { name: "Tinkercad Simulation",     value: 86 },
-    ],
+    title: "Languages",
+    proof: "Python for data imports, JavaScript and SQL for web apps and APIs",
+    skills: ["Python", "JavaScript", "SQL", "Dart"],
   },
 ];
