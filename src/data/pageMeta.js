@@ -5,21 +5,24 @@ export const SITE_URL = "https://sano-rodrigue-official-portfolio.vercel.app";
 
 const SITE_NAME = "Sano Rodrigue";
 
+const HEADLINE = "Full-stack developer for systems where the records have to be right";
+
 const defaultImage = {
   image: "/share/home.jpg",
-  imageAlt: "Sano Rodrigue, Fullstack Engineer, Kigali, Rwanda",
+  imageAlt: `${SITE_NAME}. ${HEADLINE}. Beside it, SharijaVuba's station board with sample data.`,
 };
 
 const pages = {
   "/": {
-    title: `${SITE_NAME} | Fullstack Engineer`,
+    title: `${SITE_NAME} | ${HEADLINE}`,
     description:
-      "Sano Rodrigue is a fullstack engineer from Kigali, Rwanda. He builds React frontends, Node.js APIs, and complete web products, from idea to deployment.",
+      "I'm Sano Rodrigue, based in Rwanda. I work on queues, APIs and ERP data with React, Node.js, PostgreSQL and Python.",
     ...defaultImage,
   },
   "/projects": {
     title: `Projects | ${SITE_NAME}`,
-    description: "A look at what I've built: from hackathon winners to production apps.",
+    description:
+      "Projects by Sano Rodrigue, from a hackathon-winning battery-swap queue to web apps and interface design.",
     ...defaultImage,
   },
 };
@@ -28,8 +31,13 @@ for (const project of projects) {
   pages[`/projects/${project.slug}`] = {
     title: `${project.title} | ${SITE_NAME}`,
     description: project.description,
-    image: project.shareImage ?? project.heroImage,
-    imageAlt: project.heroImageAlt ?? project.title,
+    // A project without its own picture shares the site image
+    ...(project.heroImage
+      ? {
+          image: project.shareImage ?? project.heroImage,
+          imageAlt: project.heroImageAlt ?? project.title,
+        }
+      : defaultImage),
   };
 }
 
