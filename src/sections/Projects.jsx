@@ -5,7 +5,7 @@ import { projects, secondaryProjects } from "@/data/projects";
 
 const featuredProjects = [
   projects.find((project) => project.id === "sharijavuba"),
-  projects.find((project) => project.id === "polyvoice"),
+  projects.find((project) => project.id === "bridgely"),
   projects.find((project) => project.id === "beatsapp"),
 ].filter(Boolean);
 
@@ -29,10 +29,7 @@ const StackTags = ({ items, className = "" }) => (
   </ul>
 );
 
-const getStack = (project) =>
-  project.id === "sharijavuba"
-    ? project.categories
-    : project.techStack.map((technology) => technology.name);
+const getStack = (project) => project.categories;
 
 const ProjectImage = ({ project, lead = false }) => (
   <img
@@ -66,7 +63,7 @@ const SecondaryProject = ({ project, index }) => (
         <p className="project-preview__outcome">{project.previewOutcome}</p>
         <p className="project-preview__contribution">
           <span>Role</span>
-          {project.role ?? "Not stated in the project data."}
+          {project.role}
         </p>
         <StackTags items={getStack(project)} />
         <span className="project-preview__read-more">
@@ -154,9 +151,6 @@ export const Projects = () => (
                 {project.role ? <span>{project.role}</span> : null}
               </div>
               <p>{project.summary}</p>
-              {!project.detailPath ? (
-                <span className="more-work__detail-note">Case study not available in the project data.</span>
-              ) : null}
             </div>
             <StackTags items={project.stack} className="more-work__stack" />
           </li>

@@ -1,106 +1,76 @@
-import { motion } from "framer-motion";
-import { CircleCheck } from "lucide-react";
-
-const LEVEL_WIDTH = { Advanced: 85, Intermediate: 60, Beginner: 35 };
-
-const card1Skills = [
-  { name: "Product Strategy",      level: "Advanced" },
-  { name: "User Story Writing",    level: "Advanced" },
-  { name: "AI Prompt Engineering", level: "Advanced" },
-  { name: "Figma / Prototyping",   level: "Intermediate" },
-  { name: "Agile / Scrum",         level: "Intermediate" },
-  { name: "REST APIs",             level: "Intermediate" },
+const roles = [
+  {
+    title: "Technical Intern, GlobX Commerce Ltd (Odoo Silver Partner)",
+    location: "Kigali",
+    dates: "Jul 2026 to Oct 2026",
+    bullets: [
+      "Python data pipelines (pandas, openpyxl) validating and migrating 9,000+ ERP records, with idempotent imports so re-runs are safe.",
+      "Designed a compliance module's data model, workflow states and security rules.",
+      "Traced a VAT misconfiguration that overstated one client's ledger by about 9.9M RWF and wrote up the fix.",
+    ],
+  },
+  {
+    title: "Web Developer, Uburiza Solution",
+    location: "Remote",
+    dates: "Jan 2026 to Present",
+    bullets: [
+      "Develop and deploy production React, Node.js and PostgreSQL applications.",
+      "Own releases, monitoring and iterative improvements.",
+    ],
+  },
+  {
+    title: "ICT Instructor, Bridge TVET Program",
+    location: "Kigali",
+    dates: "Mar 2026 to May 2026",
+    bullets: [
+      "Built the Level 5 Computer Systems and Architecture curriculum (hardware, PCB basics, PLC logic).",
+      "Designed embedded systems teaching with a PCB-first approach.",
+      "Authored national practical exam materials, including a smart irrigation task.",
+      "Taught PLC ladder logic to students with no technical background.",
+    ],
+  },
 ];
 
-const card2Skills = [
-  { name: "Arduino / Raspberry Pi",   level: "Advanced" },
-  { name: "Circuit Design (EasyEDA)", level: "Advanced" },
-  { name: "Node.js / Express",        level: "Intermediate" },
-  { name: "Linux / AWS Deployment",   level: "Intermediate" },
-  { name: "PLC / Ladder Logic",       level: "Intermediate" },
-  { name: "WebSocket / Realtime",     level: "Intermediate" },
-];
+export const Experience = () => (
+  <section id="experience" className="section-shell section-spacing experience-section">
+    <header className="section-heading">
+      <p className="section-label">Work, education and leadership</p>
+      <h2 className="section-title">Experience</h2>
+    </header>
 
-const fadeUp = {
-  hidden:  { opacity: 0, y: 22 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
-};
-
-const stagger = {
-  hidden:  {},
-  visible: { transition: { staggerChildren: 0.12 } },
-};
-
-const SkillRow = ({ skill, index }) => {
-  const width = LEVEL_WIDTH[skill.level] ?? 50;
-
-  return (
-    <div>
-      <div className="mb-2.5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <CircleCheck
-            className="h-5 w-5 shrink-0 text-primary"
-            aria-hidden="true"
-          />
-          <span className="text-base font-medium text-foreground">{skill.name}</span>
-        </div>
-        <span className="shrink-0 text-sm text-muted">{skill.level}</span>
-      </div>
-
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted">
-        <motion.div
-          className="h-full rounded-full"
-          style={{
-            background: "linear-gradient(to right, var(--color-ring-start), var(--color-ring-end))",
-          }}
-          initial={{ width: 0 }}
-          whileInView={{ width: `${width}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.1 + index * 0.08 }}
-        />
-      </div>
-    </div>
-  );
-};
-
-const SkillCard = ({ title, skills }) => (
-  <motion.article className="soft-card p-8 shadow-lg md:p-10" variants={fadeUp}>
-    <h3 className="mb-8 text-center text-2xl font-bold text-foreground md:text-3xl">
-      {title}
-    </h3>
-
-    <div className="space-y-5">
-      {skills.map((skill, i) => (
-        <SkillRow key={skill.name} skill={skill} index={i} />
+    <ol className="experience-timeline">
+      {roles.map((role) => (
+        <li className="experience-entry" key={role.title}>
+          <div className="experience-entry__heading">
+            <div>
+              <h3>{role.title}</h3>
+              <p>{role.location}</p>
+            </div>
+            <time>{role.dates}</time>
+          </div>
+          <ul>
+            {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+          </ul>
+        </li>
       ))}
+    </ol>
+
+    <div className="experience-secondary">
+      <section aria-labelledby="education-title">
+        <h3 id="education-title">Education and certifications</h3>
+        <ul>
+          <li>African Leadership University, Kigali: BSc Software Engineering, expected May 2028</li>
+          <li>Rwanda Advanced Certificate of Education, 2024 (Mathematics, Computer Science, Economics), Rwamagana Leaders' School</li>
+          <li>Certifications: Full Stack Web Development Level 2 (Tech Tonic Africa); Pathway Foundations (ALX)</li>
+        </ul>
+      </section>
+      <section aria-labelledby="leadership-title">
+        <h3 id="leadership-title">Leadership</h3>
+        <ul>
+          <li>Technical Lead, CFA Institute Research Challenge, ALU team, 2026 to 2027 (3-statement model, DCF and comparables valuation)</li>
+          <li>Proposed embedded systems workshops for students in Ngoma district (Millennium Fellowship application)</li>
+        </ul>
+      </section>
     </div>
-  </motion.article>
+  </section>
 );
-
-export const Experience = () => {
-  return (
-    <section id="experience" className="section-shell section-spacing">
-      <motion.header
-        className="mb-14 text-center"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-        variants={fadeUp}
-      >
-        <p className="section-label">What I've Built With</p>
-        <h2 className="section-title">Experience</h2>
-      </motion.header>
-
-      <motion.div
-        className="grid gap-6 lg:grid-cols-2"
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <SkillCard title="Product & AI Engineering"       skills={card1Skills} />
-        <SkillCard title="Hardware & Backend Engineering" skills={card2Skills} />
-      </motion.div>
-    </section>
-  );
-};

@@ -14,18 +14,18 @@ Email: sanorodrigue8@gmail.com
      queue, with a derived cache rebuilt from it for fast reads.
    - Found and fixed a race condition where two concurrent requests could
      call the same rider twice; wrote a concurrency test that reproduces it.
-2. PolyVoice: use the project data/profile already in the repo.
-3. ORISHA: use the project data/profile already in the repo.
+2. Bridgely, real-time accessibility communication platform (Flutter, Node.js,
+   Express, Twilio WebRTC, 2026): Project Lead and Co-Founder; connects Deaf,
+   Blind and hearing users in one live call; pitched at the CodeXtreme Ingenious
+   Hackathon. Use the existing PolyVoice case study and screenshot as its page.
+3. ORISHA: built end to end. Use the project data/profile already in the repo.
 
 ## More work (secondary, shown after the featured three)
 - EBMClear, receipt compliance service (Node.js, PostgreSQL, OCR, 2026):
   surfaces uncertainty instead of guessing when it cannot read a field;
-  schema validation; documented two-node load-balanced deployment.
-- Bridgely, real-time accessibility communication platform (Flutter, Node.js,
-  Express, Twilio WebRTC, 2026): Project Lead and Co-Founder; connects Deaf,
-  Blind and hearing users in one live call; pitched at CodeXtreme Ingenious Hackathon.
+  schema validation; documented two-node load-balanced deployment. Built end to end.
 - Smart Irrigation System (Arduino Mega 2560, Tinkercad): simulated the circuit
-  before wiring the hardware.
+  before wiring the hardware. Built end to end.
 
 ## Experience
 - Technical Intern, GlobX Commerce Ltd (Odoo Silver Partner), Kigali, Jul 2026 to Oct 2026

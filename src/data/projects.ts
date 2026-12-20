@@ -110,22 +110,22 @@ export const projects = [
       "First place, Ejo Labs STP'26 hackathon, August 2026. The queue service is deployed on Render against a Neon-hosted Postgres database, and the concurrency path — two attendants advancing the same queue at the same moment — is covered by a concurrent test exercising the row-level locks. Rider-facing rollout is the next step; no usage or time-saved figures have been measured yet.",
   },
   {
-    id: "polyvoice",
-    slug: "polyvoice",
-    title: "PolyVoice",
-    hackathonLabel: "2026 CodeXtreme Hackathon, submitted as Bridgely",
+    id: "bridgely",
+    slug: "bridgely",
+    title: "Bridgely",
+    hackathonLabel: "Pitched at the CodeXtreme Ingenious Hackathon",
     previewOutcome:
-      "One live call brings Deaf, Blind, and hearing users together with speech captions and sign-language recognition.",
-    previewImageAlt: "Sign-language alphabet reference image in the PolyVoice project assets",
+      "Connects Deaf, Blind and hearing users in one live call.",
+    previewImageAlt: "Sign-language alphabet reference image in the Bridgely project assets",
     previewImageFit: "contain",
     hackathonUrl: "https://codextreme26.devpost.com/",
     statusBadge: "In Development",
-    role: "Product Lead & Co-Founder / Pitch",
+    role: "Project Lead and Co-Founder",
     tagline: "Bridging Deaf, Blind, and hearing users through real-time AI communication",
     description:
-      "PolyVoice (submitted as Bridgely) is a Flutter mobile app that eliminates communication barriers between Deaf, Blind, and hearing users via real-time speech-to-text, AI-powered sign language recognition, and WebRTC video calling — built at the 2026 CodeXtreme Ingenious Hackathon Season 1.",
+      "Bridgely is a Flutter mobile app that eliminates communication barriers between Deaf, Blind, and hearing users via real-time speech-to-text, AI-powered sign language recognition, and WebRTC video calling — built at the 2026 CodeXtreme Ingenious Hackathon Season 1.",
     heroImage: "/projects/polyvoice.png",
-    categories: ["Flutter", "AI", "Mobile"],
+    categories: ["Flutter", "Node.js", "Express", "Twilio WebRTC"],
     liveUrl: "https://devpost.com/software/bridegly",
     repoUrl: "https://github.com/nshizirunguwilson/poly-voice",
     devpostUrl: "https://devpost.com/software/bridegly",
@@ -152,7 +152,7 @@ export const projects = [
       { name: "JWT + bcrypt", icon: "🔐" },
     ],
     results:
-      "Successfully submitted at the 2026 CodeXtreme Ingenious Hackathon Season 1 under the name Bridgely — still in active development with sign language model improvements and new language support shipping continuously.",
+      "Pitched at the CodeXtreme Ingenious Hackathon.",
   },
   {
     id: "ambarafits",
@@ -222,6 +222,7 @@ export const projects = [
     id: "beatsapp",
     slug: "beatsapp",
     title: "ORISHA",
+    role: "Built end to end.",
     previewOutcome:
       "African producers can sell beats, and artists can buy and license them in one marketplace.",
     previewImageAlt: "ORISHA music marketplace interface",
@@ -328,21 +329,15 @@ export const projects = [
 export const secondaryProjects = [
   {
     title: "EBMClear",
+    role: "Built end to end.",
     summary:
-      "Receipt compliance service that surfaces uncertainty instead of guessing when it cannot read a field; includes schema validation and documented two-node load-balanced deployment.",
+      "Receipt compliance service (Node.js, PostgreSQL, OCR, 2026): surfaces uncertainty instead of guessing when it cannot read a field; schema validation; documented two-node load-balanced deployment.",
     stack: ["Node.js", "PostgreSQL", "OCR"],
   },
   {
-    title: "Bridgely",
-    summary:
-      "Connects Deaf, Blind, and hearing users in one live call; pitched at CodeXtreme Ingenious Hackathon.",
-    role: "Project Lead and Co-Founder",
-    stack: ["Flutter", "Node.js", "Express", "Twilio WebRTC"],
-    detailPath: "/projects/polyvoice",
-  },
-  {
     title: "Smart Irrigation System",
-    summary: "Simulated the circuit before wiring the hardware.",
+    role: "Built end to end.",
+    summary: "Arduino Mega 2560, Tinkercad: simulated the circuit before wiring the hardware.",
     stack: ["Arduino Mega 2560", "Tinkercad"],
   },
 ];
