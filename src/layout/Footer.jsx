@@ -23,8 +23,8 @@ export const Footer = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section-shell pb-14 pt-12">
-      <div className="frost-card p-7 text-center">
+    <footer className="section-shell py-12">
+      <div className="frost-card p-6 text-center">
         <nav className="mb-6 flex flex-wrap items-center justify-center gap-4 md:gap-8">
           {footerLinks.map((link) => (
             <Link
@@ -47,7 +47,7 @@ export const Footer = () => {
               aria-label={item.label}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
             >
-              <item.icon className="h-4.5 w-4.5" />
+              <item.icon className="h-4 w-4" />
             </a>
           ))}
         </div>

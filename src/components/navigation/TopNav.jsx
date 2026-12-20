@@ -96,7 +96,7 @@ export const TopNav = () => {
                 key={item.id}
                 to={toSection(item.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-full px-3 py-1.5 text-sm tracking-[0.01em] transition-colors duration-200 ${
+                className={`rounded-full px-3 py-1 text-sm tracking-[0.01em] transition-colors duration-200 ${
                   isActive
                     ? "font-bold text-foreground"
                     : "font-medium text-muted hover:text-foreground"
@@ -115,7 +115,7 @@ export const TopNav = () => {
             onClick={() => setTheme((curr) => (curr === "dark" ? "light" : "dark"))}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all duration-200 hover:bg-surface-muted hover:text-primary"
           >
-            {theme === "dark" ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <Link to={toSection("contact")} className="hidden md:inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/85">
@@ -129,7 +129,7 @@ export const TopNav = () => {
             onClick={() => setIsOpen((curr) => !curr)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all duration-200 hover:bg-surface-muted md:hidden"
           >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>

@@ -21,12 +21,12 @@ export const ProjectsPage = () => {
       <SEO title="Projects" description="A look at what I've built: from hackathon winners to production apps." />
 
       <section className="section-shell section-spacing">
-        <header className="mb-14 text-center reveal">
+        <header className="mb-12 text-center reveal">
           <p className="section-label">My Work</p>
           <h1 className="section-title">Projects</h1>
         </header>
 
-        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <MotionLink
               key={project.id}
@@ -52,7 +52,7 @@ export const ProjectsPage = () => {
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/10 to-transparent" />
 
-                <div className="absolute left-4 top-4 flex flex-wrap gap-1.5">
+                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
                   {project.categories.slice(0, 2).map((cat) => (
                     <span
                       key={cat}
@@ -64,7 +64,7 @@ export const ProjectsPage = () => {
                 </div>
 
                 {project.statusBadge && (
-                  <span className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-[11px] font-semibold text-amber-950">
+                  <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-[11px] font-semibold text-amber-950">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-950" />
                     {project.statusBadge}
                   </span>
@@ -79,14 +79,14 @@ export const ProjectsPage = () => {
                       {project.title}
                     </h2>
 
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       {project.hackathonLabel && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
                           🏆 {project.hackathonLabel}
                         </span>
                       )}
                       {project.role && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-medium text-muted">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-1 text-[11px] font-medium text-muted">
                           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                           {project.cardRole ?? project.role}
                         </span>

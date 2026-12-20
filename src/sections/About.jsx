@@ -30,7 +30,7 @@ export const About = () => {
   return (
     <section id="about" className="section-shell section-spacing">
       <motion.header
-        className="mb-14 text-center"
+        className="mb-12 text-center"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.5 }}
@@ -40,7 +40,7 @@ export const About = () => {
         <h2 className="section-title">About</h2>
       </motion.header>
 
-      <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <motion.div
           className="relative"
           initial="hidden"

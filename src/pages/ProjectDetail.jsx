@@ -24,7 +24,7 @@ export const ProjectDetail = () => {
           Back to Projects
         </Link>
 
-        <header className="mb-10 reveal space-y-4">
+        <header className="mb-12 reveal space-y-4">
           <p className="section-label">Case Study</p>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{project.title}</h1>

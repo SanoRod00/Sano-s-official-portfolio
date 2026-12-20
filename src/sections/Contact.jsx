@@ -29,7 +29,7 @@ export const Contact = () => {
     <section id="contact" className="section-shell section-spacing">
       <div className="mx-auto max-w-4xl text-center">
         <motion.header
-          className="mb-9"
+          className="mb-8"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.5 }}
@@ -43,7 +43,7 @@ export const Contact = () => {
         </motion.header>
 
         <motion.div
-          className="frost-card p-4 shadow-sm md:p-5"
+          className="frost-card p-4 shadow-sm md:p-6"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.5 }}
@@ -68,23 +68,23 @@ export const Contact = () => {
         </motion.div>
 
         <motion.div
-          className="mt-5 grid gap-4 md:grid-cols-2"
+          className="mt-4 grid gap-4 md:grid-cols-2"
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.article className="soft-card hover-lift p-5 text-left" variants={fadeUp}>
+          <motion.article className="soft-card hover-lift p-6 text-left" variants={fadeUp}>
             <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-primary">
-              <Clock3 className="h-5 w-5" />
+              <Clock3 className="h-4 w-4" />
             </div>
             <h3 className="text-xl font-bold">Fast Response</h3>
             <p className="mt-2 text-sm text-muted md:text-base">Typically within 24 hours.</p>
           </motion.article>
 
-          <motion.article className="soft-card hover-lift p-5 text-left" variants={fadeUp}>
+          <motion.article className="soft-card hover-lift p-6 text-left" variants={fadeUp}>
             <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-accent">
-              <MessageCircle className="h-5 w-5" />
+              <MessageCircle className="h-4 w-4" />
             </div>
             <h3 className="text-xl font-bold">Clear Communication</h3>
             <p className="mt-2 text-sm text-muted md:text-base">I keep you updated throughout and deliver exactly what we agreed on.</p>
