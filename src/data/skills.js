@@ -6,17 +6,17 @@ export const skillCategories = [
   },
   {
     title: "Embedded and hardware",
-    proof: "Taught ICT hardware: assembly, maintenance and troubleshooting, at the Bridge TVET Program",
+    proof: "Taught electronics at the Bridge TVET Program: PCB basics, Arduino and PLC logic",
     skills: ["Arduino Mega 2560", "Raspberry Pi 3B", "Custom PCB design", "Tinkercad simulation", "PLC ladder logic", "Computer system architecture"],
   },
   {
     title: "AI and automation",
-    proof: "n8n sends SharijaVuba's queue messages, and EjoChat translates them into Kinyarwanda",
+    proof: "n8n sends SharijaVuba's queue messages, in Kinyarwanda translated with EjoChat",
     skills: ["LLM APIs", "n8n workflows", "Edge AI coursework"],
   },
   {
     title: "Infrastructure",
-    proof: "Owned releases and monitoring at Uburiza Solution",
+    proof: "Own releases and monitoring at Uburiza Solution",
     skills: ["AWS EC2", "Nginx", "Linux administration", "Git"],
   },
   {
