@@ -18,12 +18,11 @@ const cardVariants = {
 export const ProjectsPage = () => {
   return (
     <>
-      <SEO title="Projects" description="A look at what I've built: from hackathon winners to production apps." />
+      <SEO title="Projects" description="Projects by Sano Rodrigue, from a hackathon-winning battery-swap queue to web apps and interface design." />
 
       <section className="section-shell section-spacing">
         <header className="mb-12 text-center reveal">
-          <p className="section-label">My Work</p>
-          <h1 className="section-title">Projects</h1>
+            <h1 className="section-title">Projects</h1>
         </header>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -77,9 +76,9 @@ export const ProjectsPage = () => {
                     </h2>
 
                     <div className="mt-2 flex flex-wrap gap-2">
-                      {project.hackathonLabel && (
+                      {project.event && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-                          {project.hackathonLabel}
+                          {project.event}
                         </span>
                       )}
                       {project.role && (

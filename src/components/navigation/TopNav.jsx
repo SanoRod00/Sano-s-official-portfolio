@@ -119,7 +119,7 @@ export const TopNav = () => {
           </button>
 
           <Link to={toSection("contact")} className="hidden md:inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/85">
-            Hire Me
+            Hire me
           </Link>
 
           <button
@@ -151,7 +151,7 @@ export const TopNav = () => {
             onClick={() => setIsOpen(false)}
             className="mt-1 w-full justify-center inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/85"
           >
-            Hire Me
+            Hire me
           </Link>
         </nav>
       ) : null}

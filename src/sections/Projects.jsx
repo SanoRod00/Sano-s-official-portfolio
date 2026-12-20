@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects, secondaryProjects } from "@/data/projects";
+import { LogLine } from "@/components/LogLine";
 
 const featuredProjects = [
   projects.find((project) => project.id === "sharijavuba"),
@@ -31,7 +32,7 @@ const StackTags = ({ items, className = "" }) => (
 
 const getStack = (project) => project.categories;
 
-const ProjectImage = ({ project, lead = false }) => (
+const ProjectImage = ({ project, lead = false }) => project.heroImage && (
   <img
     className={`project-preview__image${lead ? " project-preview__image--lead" : ""}${
       project.previewImageFit === "contain" ? " project-preview__image--contain" : ""
@@ -49,7 +50,7 @@ const ProjectLink = ({ project, children, className }) => (
   </Link>
 );
 
-const SecondaryProject = ({ project, index }) => (
+const SecondaryProject = ({ project }) => (
   <motion.article
     className="project-preview project-preview--secondary"
     variants={fadeUp}
@@ -58,7 +59,7 @@ const SecondaryProject = ({ project, index }) => (
     <ProjectLink project={project} className="project-preview__link project-preview__link--secondary">
       <ProjectImage project={project} />
       <div className="project-preview__body">
-        <p className="project-preview__index">0{index + 2} / FEATURED</p>
+        <LogLine date={project.date} text={project.event} />
         <h3>{project.title}</h3>
         <p className="project-preview__outcome">{project.previewOutcome}</p>
         <p className="project-preview__contribution">
@@ -83,7 +84,6 @@ export const Projects = () => (
       viewport={{ once: true, amount: 0.5 }}
       variants={fadeUp}
     >
-      <p className="section-label">Selected work</p>
       <h2 className="section-title">Projects</h2>
     </motion.header>
 
@@ -104,12 +104,11 @@ export const Projects = () => (
             <ProjectImage project={leadProject} lead />
           </div>
           <div className="project-preview__body project-preview__body--lead">
-            <p className="project-preview__index">01 / LEAD PROJECT</p>
+            <LogLine date={leadProject.date} text={leadProject.event} />
             <h3>{leadProject.title}</h3>
-            <p className="project-preview__award">{leadProject.hackathonLabel}</p>
             <p className="project-preview__outcome">{leadProject.previewOutcome}</p>
             <p className="project-preview__contribution">
-              <span>My contribution</span>
+              <span>My part</span>
               {leadProject.role}
             </p>
             <StackTags items={getStack(leadProject)} />
@@ -121,8 +120,8 @@ export const Projects = () => (
       </motion.article>
 
       <motion.div className="project-preview__secondary-grid" variants={stagger}>
-        {secondaryFeatured.map((project, index) => (
-          <SecondaryProject key={project.id} project={project} index={index} />
+        {secondaryFeatured.map((project) => (
+          <SecondaryProject key={project.id} project={project} />
         ))}
       </motion.div>
     </motion.div>
@@ -130,10 +129,8 @@ export const Projects = () => (
     <section className="more-work" aria-labelledby="more-work-title">
       <div className="more-work__heading">
         <div>
-          <p className="section-label">Also built and taught</p>
           <h3 id="more-work-title">More work</h3>
         </div>
-        <p>Additional projects, shown with the details available in the CV.</p>
       </div>
 
       <ul className="more-work__list">
@@ -148,6 +145,7 @@ export const Projects = () => (
                     project.title
                   )}
                 </h4>
+                {project.date ? <span>{project.date}</span> : null}
                 {project.role ? <span>{project.role}</span> : null}
               </div>
               <p>{project.summary}</p>

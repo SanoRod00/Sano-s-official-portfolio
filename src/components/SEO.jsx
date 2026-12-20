@@ -1,9 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 
 export const SEO = ({ title, description, image, url }) => {
-    const siteTitle = 'Sano Rodrigue — Fullstack Engineer';
-    const defaultDescription = 'Sano Rodrigue is a fullstack engineer from Kigali, Rwanda. He builds React frontends, Node.js APIs, and complete web products, from idea to deployment.';
-    const siteUrl = 'https://sanorodrigue.dev';
+    const siteTitle = 'Sano Rodrigue, full-stack developer';
+    const defaultDescription = 'Full-stack developer in Rwanda for systems where the records have to be right: queues, APIs and ERP data, with React, Node.js, PostgreSQL and Python.';
+    const siteUrl = 'https://sano-rodrigue-official-portfolio.vercel.app';
 
     return (
         <Helmet>

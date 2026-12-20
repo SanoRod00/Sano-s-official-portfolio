@@ -1,18 +1,5 @@
 import { motion } from "framer-motion";
 
-const highlights = [
-  {
-    title: "Experience",
-    subtitle: "3+ years",
-    detail: "Fullstack Development",
-  },
-  {
-    title: "Education",
-    subtitle: "B.Sc. Software Engineering",
-    detail: "Product-focused engineering",
-  },
-];
-
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
@@ -33,7 +20,6 @@ export const About = () => {
         viewport={{ once: true, amount: 0.5 }}
         variants={fadeUp}
       >
-        <p className="section-label">A Bit About Me</p>
         <h2 className="section-title">About</h2>
       </motion.header>
 
@@ -56,8 +42,6 @@ export const About = () => {
               className="photo-image"
             />
           </div>
-
-          <span className="photo-badge right-4 bottom-4">Open to Remote</span>
         </motion.div>
 
         <motion.div
@@ -67,22 +51,14 @@ export const About = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            {highlights.map((item) => (
-              <motion.article
-                key={item.title}
-                className="soft-card hover-lift p-6 text-center shadow-sm"
-                variants={fadeUp}
-              >
-                <h3 className="text-2xl font-bold leading-tight md:text-3xl">{item.title}</h3>
-                <p className="mt-1 text-lg font-semibold text-muted md:text-xl">{item.subtitle}</p>
-                <p className="text-base text-muted md:text-lg">{item.detail}</p>
-              </motion.article>
-            ))}
-          </div>
-
-          <motion.p className="text-lg leading-relaxed text-secondary md:text-xl" variants={fadeUp}>
-            Fullstack engineer from Kigali, Rwanda. I design intuitive interfaces, build scalable backends, and ship complete products, from idea to deployment.
+          <motion.p className="text-lg leading-relaxed text-secondary" variants={fadeUp}>
+            I'm a full-stack developer from Rwanda. I build React interfaces, the Node.js and PostgreSQL backends behind them, and the data work around them, from first idea to deployment.
+          </motion.p>
+          <motion.p className="text-lg leading-relaxed text-secondary" variants={fadeUp}>
+            Studying Software Engineering at African Leadership University, specialising in Machine Learning.
+          </motion.p>
+          <motion.p className="text-lg leading-relaxed text-secondary" variants={fadeUp}>
+            I'm open to remote work.
           </motion.p>
         </motion.div>
       </div>

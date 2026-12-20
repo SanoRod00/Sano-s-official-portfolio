@@ -12,7 +12,7 @@ const footerLinks = [
 const socialLinks = [
   { href: "https://github.com/SanoRod00", icon: Github, label: "GitHub" },
   { href: "https://www.linkedin.com/in/rodrigue-sano-ab3849331", icon: Linkedin, label: "LinkedIn" },
-  { href: "mailto:sanorod00@gmail.com", icon: Mail, label: "Email" },
+  { href: "mailto:sanorodrigue8@gmail.com", icon: Mail, label: "Email" },
 ];
 
 const scrollToTop = () => {
@@ -59,12 +59,12 @@ export const Footer = () => {
             aria-label="Scroll to top"
           >
             <ArrowUp aria-hidden="true" size={16} />
-            Back to Top
+            Back to top
           </button>
         </div>
 
         <p className="text-sm font-medium text-muted md:text-base">
-          Copyright © {year} Sano Rodrigue. All Rights Reserved.
+          © {year} Sano Rodrigue
         </p>
       </div>
     </footer>

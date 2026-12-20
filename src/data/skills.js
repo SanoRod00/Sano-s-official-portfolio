@@ -1,27 +1,27 @@
 export const skillCategories = [
   {
     title: "Backend and data",
-    proof: "Python data pipelines (pandas, openpyxl) validating and migrating 9,000+ ERP records, with idempotent imports so re-runs are safe.",
-    skills: ["Node.js", "Express", "PostgreSQL", "REST APIs", "concurrency control", "data validation and migration with pandas"],
+    proof: "SharijaVuba uses row-level locks, so two attendants never call the same rider",
+    skills: ["Node.js", "Express", "PostgreSQL", "REST APIs", "Concurrency control", "Data validation and migration with pandas"],
   },
   {
     title: "Embedded and hardware",
-    proof: "Designed embedded systems teaching with a PCB-first approach.",
-    skills: ["Arduino Mega 2560", "Raspberry Pi 3B", "custom PCB design", "Tinkercad simulation", "PLC ladder logic", "computer system architecture"],
+    proof: "Taught embedded systems with a PCB-first approach",
+    skills: ["Arduino Mega 2560", "Raspberry Pi 3B", "Custom PCB design", "Tinkercad simulation", "PLC ladder logic", "Computer system architecture"],
   },
   {
     title: "AI and automation",
-    proof: "LLM APIs, n8n workflows, Edge AI coursework.",
+    proof: "n8n sends SharijaVuba's queue messages",
     skills: ["LLM APIs", "n8n workflows", "Edge AI coursework"],
   },
   {
     title: "Infrastructure",
-    proof: "Own releases, monitoring and iterative improvements.",
+    proof: "Own releases and monitoring at Uburiza Solution",
     skills: ["AWS EC2", "Nginx", "Linux administration", "Git"],
   },
   {
     title: "Languages",
-    proof: "Python data pipelines (pandas, openpyxl) validating and migrating 9,000+ ERP records.",
+    proof: "Python for data imports, JavaScript and SQL for web apps and APIs",
     skills: ["Python", "JavaScript", "SQL", "Dart"],
   },
 ];

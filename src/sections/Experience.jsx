@@ -1,29 +1,32 @@
 const roles = [
   {
-    title: "Technical Intern, GlobX Commerce Ltd (Odoo Silver Partner)",
-    location: "Kigali",
-    dates: "Jul 2026 to Oct 2026",
+    title: "Technical Intern, GlobX Commerce Ltd",
+    location: "Odoo Silver Partner, Kigali",
+    dates: "2026-07 to 2026-10",
     bullets: [
-      "Python data pipelines (pandas, openpyxl) validating and migrating 9,000+ ERP records, with idempotent imports so re-runs are safe.",
-      "Designed a compliance module's data model, workflow states and security rules.",
+      "Worked on the Odoo technical track: Python, PostgreSQL, the Odoo ORM and module structure.",
+      "Migrated 9,000+ records into Odoo Accounting for hotel and logistics clients, covering customer invoices, vendor bills and contacts. Used Python, pandas and openpyxl to clean, validate and map CSV and Excel files to Odoo's data model. Imports are idempotent, so re-runs are safe.",
+      "Diagnosed failed imports at the data model level: field mapping, many2one matching on partners and accounts, duplicate partner records, VAT included in prices or added on top, and date formats.",
       "Traced a VAT misconfiguration that overstated one client's ledger by about 9.9M RWF and wrote up the fix.",
+      "Designed a FICA/KYC compliance module for Odoo, with data models, a verification workflow and security rules. This is a design only, not a built module.",
+      "Wrote Functional Requirements Documents that scoped the Website, CRM and Sales modules for clients.",
     ],
   },
   {
     title: "Web Developer, Uburiza Solution",
     location: "Remote",
-    dates: "Jan 2026 to Present",
+    dates: "2026-01 to present",
     bullets: [
-      "Develop and deploy production React, Node.js and PostgreSQL applications.",
-      "Own releases, monitoring and iterative improvements.",
+      "Develop and deploy React, Node.js and PostgreSQL applications that run in production.",
+      "Own releases, monitoring and ongoing improvements.",
     ],
   },
   {
     title: "ICT Instructor, Bridge TVET Program",
     location: "Kigali",
-    dates: "Mar 2026 to May 2026",
+    dates: "2026-03 to 2026-05",
     bullets: [
-      "Built the Level 5 Computer Systems and Architecture curriculum (hardware, PCB basics, PLC logic).",
+      "Built the Level 5 Computer Systems and Architecture curriculum, covering hardware, PCB basics and PLC logic.",
       "Designed embedded systems teaching with a PCB-first approach.",
       "Authored national practical exam materials, including a smart irrigation task.",
       "Taught PLC ladder logic to students with no technical background.",
@@ -34,7 +37,6 @@ const roles = [
 export const Experience = () => (
   <section id="experience" className="section-shell section-spacing experience-section">
     <header className="section-heading">
-      <p className="section-label">Work, education and leadership</p>
       <h2 className="section-title">Experience</h2>
     </header>
 

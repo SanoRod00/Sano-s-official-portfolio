@@ -9,7 +9,7 @@ Email: sanorodrigue8@gmail.com
 
 ## Featured projects, in this order
 1. SharijaVuba: event-sourced queue backend. Node.js, Express, PostgreSQL, n8n.
-   EjoLabs 2026, winning team.
+   First place, EjoLabs STP'26 hackathon, announced 2026-08-28.
    - Append-only event log as the single source of truth for a battery swap
      queue, with a derived cache rebuilt from it for fast reads.
    - Found and fixed a race condition where two concurrent requests could
@@ -17,7 +17,7 @@ Email: sanorodrigue8@gmail.com
 2. Bridgely, real-time accessibility communication platform (Flutter, Node.js,
    Express, Twilio WebRTC, 2026): Project Lead and Co-Founder; connects Deaf,
    Blind and hearing users in one live call; pitched at the CodeXtreme Ingenious
-   Hackathon. Use the existing PolyVoice case study and screenshot as its page.
+   Hackathon. Waiting for a real screenshot.
 3. ORISHA: built end to end. Use the project data/profile already in the repo.
 
 ## More work (secondary, shown after the featured three)
@@ -29,9 +29,14 @@ Email: sanorodrigue8@gmail.com
 
 ## Experience
 - Technical Intern, GlobX Commerce Ltd (Odoo Silver Partner), Kigali, Jul 2026 to Oct 2026
-  - Python data pipelines (pandas, openpyxl) validating and migrating 9,000+ ERP
-    records, with idempotent imports so re-runs are safe.
-  - Designed a compliance module's data model, workflow states and security rules.
+  - Odoo technical track. Migrated 9,000+ records (customer invoices, vendor bills,
+    contacts) into Odoo Accounting for hotel and logistics clients with Python,
+    pandas and openpyxl; idempotent imports so re-runs are safe. Use this figure
+    once, here only, and do not name the clients.
+  - Diagnosed failed imports: field mapping, many2one matching, duplicate partners,
+    VAT included or excluded, date formats.
+  - Designed a FICA/KYC compliance module for Odoo (design only, not built).
+  - Wrote Functional Requirements Documents for Website, CRM and Sales modules.
   - Traced a VAT misconfiguration that overstated one client's ledger by about
     9.9M RWF and wrote up the fix.
 - Web Developer, Uburiza Solution, Remote, Jan 2026 to Present
@@ -60,7 +65,11 @@ Email: sanorodrigue8@gmail.com
 - AI and automation: LLM APIs, n8n workflows, Edge AI coursework
 - Infrastructure: AWS EC2, Nginx, Linux administration, Git
 
-## Proof strip (real numbers only)
-- 9,000+ ERP records validated and migrated
-- ~9.9M RWF ledger overstatement traced to a VAT misconfiguration
-- EjoLabs 2026 winning team
+## Hero log lines (real dates only)
+- 2026-08-28: first place, EjoLabs STP'26 hackathon, SharijaVuba
+- 2026-07 to 2026-10: traced a VAT error that overstated a ledger by about 9.9M RWF, GlobX
+
+## Not to claim
+- Years of experience, reply times, or ORISHA as finished. ORISHA crypto payments,
+  PDF licenses, watermarked previews, revenue splits, vocal recording and battles
+  are planned. Its mobile money works for Ghana only in code.

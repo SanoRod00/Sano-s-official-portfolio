@@ -18,7 +18,6 @@ const SkillGroup = ({ group }) => (
 export const Skills = () => (
   <section id="skills" className="section-shell section-spacing skills-section">
     <header className="section-heading">
-      <p className="section-label">What I Work With</p>
       <h2 className="section-title">Skills</h2>
     </header>
     <div className="skill-groups">

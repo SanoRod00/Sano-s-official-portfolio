@@ -9,7 +9,7 @@ import { Contact } from "@/sections/Contact";
 export const Home = () => {
   return (
     <>
-      <SEO title="Home" />
+      <SEO />
       <Hero />
       <Projects />
       <Experience />

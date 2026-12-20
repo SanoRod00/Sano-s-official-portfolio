@@ -19,11 +19,6 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
 
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
 export const Contact = () => {
   return (
     <section id="contact" className="section-shell section-spacing">
@@ -35,10 +30,9 @@ export const Contact = () => {
           viewport={{ once: true, amount: 0.5 }}
           variants={fadeUp}
         >
-          <p className="section-label">Get In Touch</p>
-          <h2 className="section-title">Contact Me</h2>
+          <h2 className="section-title">Contact</h2>
           <p className="mt-4 text-base text-secondary md:text-lg">
-            Have a project in mind or just want to talk? I reply within 24 hours.
+            Have a project or a role in mind? Email me or write to me on LinkedIn.
           </p>
         </motion.header>
 
@@ -63,24 +57,6 @@ export const Contact = () => {
               </a>
             ))}
           </div>
-        </motion.div>
-
-        <motion.div
-          className="mt-4 grid gap-4 md:grid-cols-2"
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.article className="soft-card hover-lift p-6 text-left" variants={fadeUp}>
-            <h3 className="text-xl font-bold">Fast Response</h3>
-            <p className="mt-2 text-sm text-secondary md:text-base">Typically within 24 hours.</p>
-          </motion.article>
-
-          <motion.article className="soft-card hover-lift p-6 text-left" variants={fadeUp}>
-            <h3 className="text-xl font-bold">Clear Communication</h3>
-            <p className="mt-2 text-sm text-secondary md:text-base">I keep you updated throughout and deliver exactly what we agreed on.</p>
-          </motion.article>
         </motion.div>
       </div>
     </section>

@@ -21,11 +21,10 @@ export const ProjectDetail = () => {
           className="mb-8 inline-flex items-center gap-2 text-base font-semibold text-secondary transition-colors duration-200 hover:text-foreground md:text-lg"
         >
           <ArrowLeft aria-hidden="true" size={16} />
-          Back to Projects
+          All projects
         </Link>
 
         <header className="mb-12 reveal space-y-4">
-          <p className="section-label">Case Study</p>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{project.title}</h1>
             {project.statusBadge && (
@@ -35,9 +34,9 @@ export const ProjectDetail = () => {
             )}
           </div>
 
-          {project.hackathonLabel && (
+          {project.event && (
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-              {project.hackathonLabel}
+              {project.event}
             </p>
           )}
 
@@ -55,13 +54,13 @@ export const ProjectDetail = () => {
               </a>
             ) : project.liveUrl ? (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="solid-btn">
-                {project.liveLabel ?? "Live Demo"}
+                {project.liveLabel ?? "Live demo"}
                 <ExternalLink aria-hidden="true" size={16} className="ml-2" />
               </a>
             ) : null}
             {project.repoUrl && (
               <a href={project.repoUrl} target="_blank" rel="noreferrer" className="ghost-btn">
-                Source Code
+                Source code
                 <Github aria-hidden="true" size={16} className="ml-2" />
               </a>
             )}
@@ -74,17 +73,19 @@ export const ProjectDetail = () => {
           </div>
         </header>
 
-        <div className="reveal mb-12">
-          <div className="photo-shell">
-            <img
-              src={project.heroImage}
-              alt={project.heroImageAlt ?? project.title}
-              width="1320"
-              height="840"
-              className="photo-image aspect-[16/10]"
-            />
+        {project.heroImage && (
+          <div className="reveal mb-12">
+            <div className="photo-shell">
+              <img
+                src={project.heroImage}
+                alt={project.heroImageAlt ?? project.title}
+                width="1320"
+                height="840"
+                className="photo-image aspect-[16/10]"
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         {project.screenshots && project.screenshots.length > 0 && (
           <div className="reveal mb-12">
@@ -141,7 +142,7 @@ export const ProjectDetail = () => {
 
           <aside className="reveal space-y-6" style={{ animationDelay: "190ms" }}>
             <section className="soft-card p-6">
-              <h3 className="text-xl font-bold md:text-2xl">Tech Stack</h3>
+              <h3 className="text-xl font-bold md:text-2xl">Tech stack</h3>
               <ul className="mt-4 space-y-2">
                 {project.techStack.map((tech) => (
                   <li key={tech.name} className="text-base text-secondary md:text-lg">
@@ -152,15 +153,27 @@ export const ProjectDetail = () => {
             </section>
 
             <section className="soft-card p-6">
-              <h3 className="text-xl font-bold md:text-2xl">Key Features</h3>
+              <h3 className="text-xl font-bold md:text-2xl">Features</h3>
               <ul className="mt-4 space-y-2">
                 {project.features.map((feature) => (
                   <li key={feature} className="text-base text-secondary md:text-lg">
-                    • {feature}
+                    {feature}
                   </li>
                 ))}
               </ul>
             </section>
+
+            {project.plannedFeatures && (
+              <section className="soft-card p-6">
+                <h3 className="text-xl font-bold md:text-2xl">Planned</h3>
+                <p className="mt-2 text-base text-secondary">Not built yet</p>
+                <ul className="mt-4 space-y-2">
+                  {project.plannedFeatures.map((feature) => (
+                    <li key={feature} className="text-base text-secondary md:text-lg">{feature}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </aside>
         </div>
       </article>
