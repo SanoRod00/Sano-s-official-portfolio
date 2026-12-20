@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 
 const footerLinks = [
+  { label: "Projects", to: "/#projects" },
+  { label: "Experience", to: "/#experience" },
   { label: "About", to: "/#about" },
   { label: "Skills", to: "/#skills" },
-  { label: "Experience", to: "/#experience" },
-  { label: "Projects", to: "/#projects" },
   { label: "Contact", to: "/#contact" },
 ];
 
@@ -16,57 +16,40 @@ const socialLinks = [
 ];
 
 const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
 };
 
-export const Footer = () => {
-  const year = new Date().getFullYear();
+export const Footer = () => (
+  <footer className="section-shell">
+    <div className="site-footer">
+      <p>© {new Date().getFullYear()} Sano Rodrigue</p>
 
-  return (
-    <footer className="section-shell py-12">
-      <div className="frost-card p-6 text-center">
-        <nav className="mb-6 flex flex-wrap items-center justify-center gap-4 md:gap-8">
-          {footerLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className="rounded-full px-4 py-2 text-base font-medium text-secondary transition-colors duration-200 hover:bg-surface-muted hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+      <nav aria-label="Footer">
+        {footerLinks.map((link) => (
+          <Link key={link.label} to={link.to} className="site-nav__link">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
 
-        <div className="mb-6 flex items-center justify-center gap-3">
-          {socialLinks.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target={item.href.startsWith("http") ? "_blank" : undefined}
-              rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-              aria-label={item.label}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-secondary transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-muted"
-            >
-              <item.icon aria-hidden="true" size={16} />
-            </a>
-          ))}
-        </div>
-
-        <div className="mb-4 flex justify-center">
-          <button
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-secondary transition-all duration-200 hover:-translate-y-0.5 hover:text-foreground"
-            aria-label="Scroll to top"
+      <div className="site-footer__tools">
+        {socialLinks.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            target={item.href.startsWith("http") ? "_blank" : undefined}
+            rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+            aria-label={item.label}
+            className="icon-btn"
           >
-            <ArrowUp aria-hidden="true" size={16} />
-            Back to top
-          </button>
-        </div>
-
-        <p className="text-sm font-medium text-muted">
-          © {year} Sano Rodrigue
-        </p>
+            <item.icon aria-hidden="true" size={16} />
+          </a>
+        ))}
+        <button type="button" onClick={scrollToTop} className="icon-btn" aria-label="Back to top">
+          <ArrowUp aria-hidden="true" size={16} />
+        </button>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);

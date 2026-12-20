@@ -1,3 +1,5 @@
+import { LogLine } from "@/components/LogLine";
+
 const roles = [
   {
     title: "Technical Intern, GlobX Commerce Ltd",
@@ -35,44 +37,46 @@ const roles = [
 ];
 
 export const Experience = () => (
-  <section id="experience" className="section-shell section-spacing experience-section">
-    <header className="section-heading">
-      <h2 className="section-title">Experience</h2>
-    </header>
+  <section id="experience" className="section-shell section-spacing">
+    <h2 className="section-title">Experience</h2>
 
-    <ol className="experience-timeline">
+    <ol className="ledger">
       {roles.map((role) => (
-        <li className="experience-entry" key={role.title}>
-          <div className="experience-entry__heading">
-            <div>
-              <h3>{role.title}</h3>
-              <p>{role.location}</p>
-            </div>
-            <time>{role.dates}</time>
+        <li className="ledger__row" key={role.title}>
+          <div className="ledger__head">
+            <LogLine date={role.dates} text={role.location} />
           </div>
-          <ul>
-            {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-          </ul>
+          <div className="ledger__body">
+            <h3>{role.title}</h3>
+            <ul className="ledger__list">
+              {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+            </ul>
+          </div>
         </li>
       ))}
+      <li className="ledger__row">
+        <div className="ledger__head">
+          <h3>Education and certifications</h3>
+        </div>
+        <div className="ledger__body">
+          <ul className="ledger__list">
+            <li>African Leadership University, Kigali: BSc Software Engineering, expected May 2028</li>
+            <li>Rwanda Advanced Certificate of Education, 2024 (Mathematics, Computer Science, Economics), Rwamagana Leaders' School</li>
+            <li>Certifications: Full Stack Web Development Level 2 (Tech Tonic Africa); Pathway Foundations (ALX)</li>
+          </ul>
+        </div>
+      </li>
+      <li className="ledger__row">
+        <div className="ledger__head">
+          <h3>Leadership</h3>
+        </div>
+        <div className="ledger__body">
+          <ul className="ledger__list">
+            <li>Technical Lead, CFA Institute Research Challenge, ALU team, 2026 to 2027 (3-statement model, DCF and comparables valuation)</li>
+            <li>Proposed embedded systems workshops for students in Ngoma district (Millennium Fellowship application)</li>
+          </ul>
+        </div>
+      </li>
     </ol>
-
-    <div className="experience-secondary">
-      <section aria-labelledby="education-title">
-        <h3 id="education-title">Education and certifications</h3>
-        <ul>
-          <li>African Leadership University, Kigali: BSc Software Engineering, expected May 2028</li>
-          <li>Rwanda Advanced Certificate of Education, 2024 (Mathematics, Computer Science, Economics), Rwamagana Leaders' School</li>
-          <li>Certifications: Full Stack Web Development Level 2 (Tech Tonic Africa); Pathway Foundations (ALX)</li>
-        </ul>
-      </section>
-      <section aria-labelledby="leadership-title">
-        <h3 id="leadership-title">Leadership</h3>
-        <ul>
-          <li>Technical Lead, CFA Institute Research Challenge, ALU team, 2026 to 2027 (3-statement model, DCF and comparables valuation)</li>
-          <li>Proposed embedded systems workshops for students in Ngoma district (Millennium Fellowship application)</li>
-        </ul>
-      </section>
-    </div>
   </section>
 );

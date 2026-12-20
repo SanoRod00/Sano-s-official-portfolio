@@ -21,7 +21,7 @@ const getInitialTheme = () => {
 export const TopNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState(null);
   const [theme, setTheme] = useState(getInitialTheme);
   const location = useLocation();
 
@@ -73,88 +73,77 @@ export const TopNav = () => {
   const toSection = (id) => `/#${id}`;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 md:px-6 md:pt-4">
-      <div
-        className={`mx-auto flex w-full max-w-5xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-300 md:px-4 ${
-          isScrolled
-            ? "border-border bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-            : "border-transparent bg-background"
-        }`}
-      >
-        <Link
-          to="/"
-          className="inline-flex items-center rounded-full px-3 py-1 text-base font-medium"
-        >
-          Sano Rodrigue
-        </Link>
+    <header className={`site-nav${isScrolled || isOpen ? " site-nav--scrolled" : ""}`}>
+      <div className="section-shell">
+        <div className="site-nav__bar">
+          <Link to="/" className="site-nav__name">
+            Sano Rodrigue
+          </Link>
 
-        <nav className="hidden items-center gap-2 md:flex">
-          {navItems.map((item) => {
-            const isActive = location.pathname === "/" && activeSection === item.id;
-            return (
+          <nav className="site-nav__links" aria-label="Main">
+            {navItems.map((item) => (
               <Link
                 key={item.id}
                 to={toSection(item.id)}
-                aria-current={isActive ? "page" : undefined}
-                className={`rounded-full px-3 py-1 text-sm transition-colors duration-200 ${
-                  isActive
-                    ? "font-medium text-foreground"
-                    : "font-normal text-secondary hover:text-foreground"
-                }`}
+                aria-current={
+                  location.pathname === "/" && activeSection === item.id ? "true" : undefined
+                }
+                className="site-nav__link"
               >
                 {item.label}
               </Link>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label="Toggle color theme"
-            onClick={() => setTheme((curr) => (curr === "dark" ? "light" : "dark"))}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all duration-200 hover:bg-surface-muted"
-          >
-            {theme === "dark" ? <Sun aria-hidden="true" size={16} /> : <Moon aria-hidden="true" size={16} />}
-          </button>
-
-          <Link to={toSection("contact")} className="hidden md:inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors duration-200 hover:bg-foreground/85">
-            Hire me
-          </Link>
-
-          <button
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen((curr) => !curr)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all duration-200 hover:bg-surface-muted md:hidden"
-          >
-            {isOpen ? <X aria-hidden="true" size={16} /> : <Menu aria-hidden="true" size={16} />}
-          </button>
-        </div>
-      </div>
-
-      {isOpen ? (
-        <nav className="mx-auto mt-2 flex w-full max-w-5xl flex-col gap-1 rounded-3xl border border-border bg-surface p-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)] md:hidden">
-          {navItems.map((item) => (
-            <Link
-              key={item.id}
-              to={toSection(item.id)}
-              onClick={() => setIsOpen(false)}
-              className="rounded-lg px-2 py-3 text-base font-medium text-foreground transition-colors duration-200"
+          <div className="site-nav__tools">
+            <button
+              type="button"
+              aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}
+              onClick={() => setTheme((curr) => (curr === "dark" ? "light" : "dark"))}
+              className="icon-btn"
             >
-              {item.label}
+              {theme === "dark" ? <Sun aria-hidden="true" size={16} /> : <Moon aria-hidden="true" size={16} />}
+            </button>
+
+            <Link to={toSection("contact")} className="btn btn--secondary btn--small site-nav__cta">
+              Hire me
             </Link>
-          ))}
-          <Link
-            to={toSection("contact")}
-            onClick={() => setIsOpen(false)}
-            className="mt-1 w-full justify-center inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors duration-200 hover:bg-foreground/85"
-          >
-            Hire me
-          </Link>
-        </nav>
-      ) : null}
+
+            <button
+              type="button"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setIsOpen((curr) => !curr)}
+              className="icon-btn site-nav__menu-button"
+            >
+              {isOpen ? <X aria-hidden="true" size={16} /> : <Menu aria-hidden="true" size={16} />}
+            </button>
+          </div>
+        </div>
+
+        {isOpen ? (
+          <nav id="mobile-menu" className="site-nav__menu" aria-label="Main">
+            {navItems.map((item) => (
+              <Link
+                key={item.id}
+                to={toSection(item.id)}
+                onClick={() => setIsOpen(false)}
+                className="site-nav__link"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              to={toSection("contact")}
+              onClick={() => setIsOpen(false)}
+              className="btn btn--secondary"
+            >
+              Hire me
+            </Link>
+          </nav>
+        ) : null}
+      </div>
     </header>
   );
 };

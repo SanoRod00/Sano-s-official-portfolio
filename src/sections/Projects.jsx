@@ -1,164 +1,68 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { projects, secondaryProjects } from "@/data/projects";
 import { LogLine } from "@/components/LogLine";
+import { ProjectRow } from "@/components/ProjectRow";
+import { Stack } from "@/components/Stack";
+import { projects, secondaryProjects } from "@/data/projects";
 
-const featuredProjects = [
-  projects.find((project) => project.id === "sharijavuba"),
-  projects.find((project) => project.id === "bridgely"),
-  projects.find((project) => project.id === "beatsapp"),
-].filter(Boolean);
+const findProject = (id) => projects.find((project) => project.id === id);
 
-const [leadProject, ...secondaryFeatured] = featuredProjects;
+const leadProject = findProject("sharijavuba");
+const featuredProjects = [findProject("bridgely"), findProject("beatsapp")];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
+export const Projects = () => (
+  <section id="projects" className="section-shell section-spacing">
+    <h2 className="section-title">Projects</h2>
 
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.13 } },
-};
-
-const StackTags = ({ items, className = "" }) => (
-  <ul className={`project-preview__stack ${className}`} aria-label="Technology stack">
-    {items.map((item) => (
-      <li key={item}>{item}</li>
-    ))}
-  </ul>
-);
-
-const getStack = (project) => project.categories;
-
-const ProjectImage = ({ project, lead = false }) => project.heroImage && (
-  <img
-    className={`project-preview__image${lead ? " project-preview__image--lead" : ""}${
-      project.previewImageFit === "contain" ? " project-preview__image--contain" : ""
-    }`}
-    src={project.heroImage}
-    alt={project.previewImageAlt ?? `${project.title} project image`}
-    loading={lead ? "eager" : "lazy"}
-    decoding="async"
-  />
-);
-
-const ProjectLink = ({ project, children, className }) => (
-  <Link to={`/projects/${project.slug}`} className={className}>
-    {children}
-  </Link>
-);
-
-const SecondaryProject = ({ project }) => (
-  <motion.article
-    className="project-preview project-preview--secondary"
-    variants={fadeUp}
-    whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
-  >
-    <ProjectLink project={project} className="project-preview__link project-preview__link--secondary">
-      <ProjectImage project={project} />
-      <div className="project-preview__body">
-        <LogLine date={project.date} text={project.event} />
-        <h3>{project.title}</h3>
-        <p className="project-preview__outcome">{project.previewOutcome}</p>
-        <p className="project-preview__contribution">
-          <span>Role</span>
-          {project.role}
-        </p>
-        <StackTags items={getStack(project)} />
-        <span className="project-preview__read-more">
+    <Link to={`/projects/${leadProject.slug}`} className="lead-project">
+      <img
+        className="lead-project__image"
+        src={leadProject.heroImage}
+        alt={leadProject.previewImageAlt}
+        width="1877"
+        height="1173"
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="lead-project__body">
+        <h3>{leadProject.title}</h3>
+        <LogLine date={leadProject.date} text={leadProject.event} />
+        <p className="lead-project__outcome">{leadProject.previewOutcome}</p>
+        <p className="ledger__note">{leadProject.role}</p>
+        <Stack items={leadProject.categories} />
+        <span className="read-more">
           Read case study <ArrowUpRight aria-hidden="true" size={16} />
         </span>
       </div>
-    </ProjectLink>
-  </motion.article>
-);
+    </Link>
 
-export const Projects = () => (
-  <section id="projects" className="section-shell section-spacing project-work">
-    <motion.header
-      className="project-work__header"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.5 }}
-      variants={fadeUp}
-    >
-      <h2 className="section-title">Projects</h2>
-    </motion.header>
+    <ul className="ledger">
+      {featuredProjects.map((project) => (
+        <ProjectRow key={project.id} project={project} text={project.previewOutcome} />
+      ))}
+    </ul>
 
-    <motion.div
-      className="project-preview__featured-list"
-      variants={stagger}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-    >
-      <motion.article
-        className="project-preview project-preview--lead"
-        variants={fadeUp}
-        whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
-      >
-        <ProjectLink project={leadProject} className="project-preview__link project-preview__link--lead">
-          <div className="project-preview__media project-preview__media--lead">
-            <ProjectImage project={leadProject} lead />
-          </div>
-          <div className="project-preview__body project-preview__body--lead">
-            <LogLine date={leadProject.date} text={leadProject.event} />
-            <h3>{leadProject.title}</h3>
-            <p className="project-preview__outcome">{leadProject.previewOutcome}</p>
-            <p className="project-preview__contribution">
-              <span>My part</span>
-              {leadProject.role}
-            </p>
-            <StackTags items={getStack(leadProject)} />
-            <span className="project-preview__read-more">
-              Read case study <ArrowUpRight aria-hidden="true" size={16} />
-            </span>
-          </div>
-        </ProjectLink>
-      </motion.article>
-
-      <motion.div className="project-preview__secondary-grid" variants={stagger}>
-        {secondaryFeatured.map((project) => (
-          <SecondaryProject key={project.id} project={project} />
-        ))}
-      </motion.div>
-    </motion.div>
-
-    <section className="more-work" aria-labelledby="more-work-title">
-      <div className="more-work__heading">
-        <div>
-          <h3 id="more-work-title">More work</h3>
-        </div>
-      </div>
-
-      <ul className="more-work__list">
+    <section className="subsection" aria-labelledby="more-work-title">
+      <h3 id="more-work-title">More work</h3>
+      <ul className="ledger">
         {secondaryProjects.map((project) => (
-          <li key={project.title} className="more-work__item">
-            <div className="more-work__main">
-              <div className="more-work__title-row">
-                <h4>
-                  {project.detailPath ? (
-                    <Link to={project.detailPath}>{project.title}</Link>
-                  ) : (
-                    project.title
-                  )}
-                </h4>
-                {project.date ? <span>{project.date}</span> : null}
-                {project.role ? <span>{project.role}</span> : null}
-              </div>
-              <p>{project.summary}</p>
+          <li key={project.title} className="ledger__row">
+            <div className="ledger__head">
+              <h4>{project.title}</h4>
+              <LogLine date={project.date} text={project.role} />
             </div>
-            <StackTags items={project.stack} className="more-work__stack" />
+            <div className="ledger__body">
+              <p>{project.summary}</p>
+              <Stack items={project.stack} />
+            </div>
           </li>
         ))}
       </ul>
     </section>
 
-    <div className="project-work__all">
-      <Link to="/projects" className="ghost-btn">
-        View all projects <ArrowUpRight aria-hidden="true" size={16} className="ml-2" />
+    <div className="section-foot">
+      <Link to="/projects" className="btn btn--secondary">
+        All projects <ArrowUpRight aria-hidden="true" size={16} />
       </Link>
     </div>
   </section>

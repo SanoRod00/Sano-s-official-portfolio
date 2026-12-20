@@ -7,7 +7,7 @@ export const MainLayout = ({ children }) => {
       <ScrollToTop />
 
       <TopNav />
-      <main className="pt-20">{children}</main>
+      <main className="pt-16">{children}</main>
     </div>
   );
 };

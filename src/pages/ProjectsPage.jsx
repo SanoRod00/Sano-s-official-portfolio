@@ -1,118 +1,21 @@
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
+import { ProjectRow } from "@/components/ProjectRow";
 import { SEO } from "@/components/SEO";
 
-const MotionLink = motion.create(Link);
+export const ProjectsPage = () => (
+  <>
+    <SEO
+      title="Projects"
+      description="Projects by Sano Rodrigue, from a hackathon-winning battery-swap queue to web apps and interface design."
+    />
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-export const ProjectsPage = () => {
-  return (
-    <>
-      <SEO title="Projects" description="Projects by Sano Rodrigue, from a hackathon-winning battery-swap queue to web apps and interface design." />
-
-      <section className="section-shell section-spacing">
-        <header className="mb-12 text-center reveal">
-            <h1 className="section-title">Projects</h1>
-        </header>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <MotionLink
-              key={project.id}
-              to={`/projects/${project.slug}`}
-              className="project-card group block"
-              custom={index}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
-              whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
-            >
-              {/* Image */}
-              <div className="relative overflow-hidden rounded-t-[1.65rem]">
-                <img
-                  src={project.heroImage}
-                  alt={project.heroImageAlt ?? project.title}
-                  width="820"
-                  height="512"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                />
-                <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                  {project.categories.slice(0, 2).map((cat) => (
-                    <span
-                      key={cat}
-                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground"
-                    >
-                      {cat}
-                    </span>
-                  ))}
-                </div>
-
-                {project.statusBadge && (
-                  <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground">
-                    {project.statusBadge}
-                  </span>
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="flex flex-col gap-3 p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1 min-w-0">
-                    <h2 className="text-xl font-medium leading-snug">
-                      {project.title}
-                    </h2>
-
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {project.event && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-xs font-medium text-primary">
-                          {project.event}
-                        </span>
-                      )}
-                      {project.role && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-1 text-xs font-medium text-muted">
-                          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                          {project.cardRole ?? project.role}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-secondary transition-all duration-300 group-hover:rotate-45">
-                    <ArrowUpRight aria-hidden="true" size={16} />
-                  </div>
-                </div>
-
-                <p className="line-clamp-2 text-sm leading-relaxed text-secondary">
-                  {project.description}
-                </p>
-
-                <div className="h-px bg-border" />
-
-                <div className="flex flex-wrap gap-2">
-                  {project.categories.map((cat) => (
-                    <span key={cat} className="chip">
-                      {cat}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </MotionLink>
-          ))}
-        </div>
-      </section>
-    </>
-  );
-};
+    <section className="section-shell section-spacing">
+      <h1 className="section-title">Projects</h1>
+      <ul className="ledger">
+        {projects.map((project) => (
+          <ProjectRow key={project.id} project={project} text={project.description} as="h2" />
+        ))}
+      </ul>
+    </section>
+  </>
+);
