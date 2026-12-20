@@ -24,7 +24,7 @@ export const ProjectRow = ({ project, text, titleTag = "h3" }) => {
         </div>
         {project.heroImage ? (
           <img
-            className="ledger__image"
+            className={`ledger__image${project.heroImagePortrait ? " ledger__image--portrait" : ""}`}
             src={project.heroImage}
             alt={project.heroImageAlt ?? `${project.title} project image`}
             loading="lazy"

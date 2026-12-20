@@ -54,7 +54,7 @@ export const ProjectDetail = () => {
           </div>
         </header>
 
-        {project.heroImage && (
+        {project.heroImage && !project.heroImagePortrait && (
           <img
             src={project.heroImage}
             alt={project.heroImageAlt ?? project.title}
@@ -64,6 +64,7 @@ export const ProjectDetail = () => {
 
         {project.screenshots?.length > 0 && (
           <section className="case-screens" aria-label="Screens">
+            {project.heroImagePortrait && <img src={project.heroImage} alt={project.heroImageAlt} />}
             {project.screenshots.map((src, i) => (
               <img
                 key={src}

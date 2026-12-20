@@ -226,7 +226,7 @@ export const projects = [
     id: "beatsapp",
     slug: "beatsapp",
     title: "ORISHA",
-    role: "Built end to end.",
+    role: "Built end to end",
     previewOutcome:
       "African producers sell beats, and artists buy and license them in one marketplace",
     previewImageAlt: "ORISHA music marketplace interface",
@@ -278,6 +278,7 @@ export const projects = [
     description:
       "Screens for a burger restaurant app, designed in Figma: a splash screen, a home feed with filters, a product page, and a screen for choosing toppings and sides.",
     heroImage: "/projects/bestburger.png",
+    heroImagePortrait: true,
     heroImageAlt: "BestBurger mobile app screen designed in Figma",
     liveUrl: "https://www.figma.com/design/tk6OprbTiCc3Z4DCcTrKbi/BestBurger-UI-template?node-id=0-1&t=zGPUwiPS3N4rxNhm-1",
     liveLabel: "View in Figma",

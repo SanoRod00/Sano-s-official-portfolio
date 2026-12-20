@@ -114,7 +114,7 @@
   }
 
   .section-spacing {
-    padding-block: 6rem;
+    padding-block: 3.5rem;
   }
 
   .section-title {
@@ -209,9 +209,14 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-image);
     width: 100%;
+    align-self: start;
+  }
+
+  /* Tall phone artwork: keep the product in frame, not the empty top */
+  .ledger__image--portrait {
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    object-position: top;
+    object-position: bottom;
   }
 
   .stack {
@@ -697,7 +702,7 @@
   .about {
     display: grid;
     grid-template-columns: 16rem minmax(0, 1fr);
-    align-items: end;
+    align-items: center;
     gap: 2rem 3rem;
   }
 
@@ -785,10 +790,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-image);
     width: 100%;
-    max-height: 40rem;
     margin-bottom: 3rem;
-    object-fit: cover;
-    object-position: top;
   }
 
   .case-screens {
@@ -913,7 +915,7 @@
     }
 
     .section-spacing {
-      padding-block: 4rem;
+      padding-block: 2.5rem;
     }
 
     .section-title,
@@ -1010,6 +1012,19 @@
 
     .about {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lead-project__body h3 {
+      font-size: 1.5rem;
+    }
+
+    /* Line the link text and icons up with the page edge */
+    .site-footer nav {
+      margin-left: -0.75rem;
+    }
+
+    .site-footer__tools {
+      margin-left: -0.625rem;
     }
 
     .about__photo {
