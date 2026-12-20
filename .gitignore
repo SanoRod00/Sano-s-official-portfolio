@@ -27,3 +27,8 @@ dist-ssr
 
 # Local design reference, never shipped
 unslop/
+
+# Local AI tool files
+.agents/
+.aider-desk/
+skills-lock.json
