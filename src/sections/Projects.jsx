@@ -114,7 +114,7 @@ export const Projects = () => (
             </p>
             <StackTags items={getStack(leadProject)} />
             <span className="project-preview__read-more">
-              Read case study <ArrowUpRight aria-hidden="true" size={17} />
+              Read case study <ArrowUpRight aria-hidden="true" size={16} />
             </span>
           </div>
         </ProjectLink>
@@ -160,7 +160,7 @@ export const Projects = () => (
 
     <div className="project-work__all">
       <Link to="/projects" className="ghost-btn">
-        View all projects <ArrowUpRight aria-hidden="true" className="ml-2 h-4 w-4" />
+        View all projects <ArrowUpRight aria-hidden="true" size={16} className="ml-2" />
       </Link>
     </div>
   </section>

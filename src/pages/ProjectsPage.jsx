@@ -79,7 +79,7 @@ export const ProjectsPage = () => {
                     <div className="mt-2 flex flex-wrap gap-2">
                       {project.hackathonLabel && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
-                          🏆 {project.hackathonLabel}
+                          {project.hackathonLabel}
                         </span>
                       )}
                       {project.role && (
@@ -92,7 +92,7 @@ export const ProjectsPage = () => {
                   </div>
 
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-secondary transition-all duration-300 group-hover:rotate-45">
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight aria-hidden="true" size={16} />
                   </div>
                 </div>
 

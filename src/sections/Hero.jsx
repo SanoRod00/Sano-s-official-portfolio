@@ -18,10 +18,10 @@ export const Hero = () => (
           </p>
           <div className="portfolio-hero__actions">
             <a className="portfolio-hero__action portfolio-hero__action--primary" href="#projects">
-              See selected work <ArrowDown aria-hidden="true" size={17} />
+              See selected work <ArrowDown aria-hidden="true" size={16} />
             </a>
             <a className="portfolio-hero__action portfolio-hero__action--secondary" href="#contact">
-              Contact me <ArrowUpRight aria-hidden="true" size={17} />
+              Contact me <ArrowUpRight aria-hidden="true" size={16} />
             </a>
           </div>
         </div>

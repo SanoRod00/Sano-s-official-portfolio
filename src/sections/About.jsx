@@ -1,15 +1,12 @@
 import { motion } from "framer-motion";
-import { Award, Users } from "lucide-react";
 
 const highlights = [
   {
-    icon: Award,
     title: "Experience",
     subtitle: "3+ years",
     detail: "Fullstack Development",
   },
   {
-    icon: Users,
     title: "Education",
     subtitle: "B.Sc. Software Engineering",
     detail: "Product-focused engineering",
@@ -77,7 +74,6 @@ export const About = () => {
                 className="soft-card hover-lift p-6 text-center shadow-sm"
                 variants={fadeUp}
               >
-                <item.icon className="mx-auto mb-3 h-6 w-6 text-primary" />
                 <h3 className="text-2xl font-bold leading-tight md:text-3xl">{item.title}</h3>
                 <p className="mt-1 text-lg font-semibold text-muted md:text-xl">{item.subtitle}</p>
                 <p className="text-base text-muted md:text-lg">{item.detail}</p>

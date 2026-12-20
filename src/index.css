@@ -59,6 +59,14 @@
   button {
     cursor: pointer;
   }
+
+  /* One icon set, one size, one stroke */
+  .lucide {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.5;
+  }
 }
 
 @layer components {

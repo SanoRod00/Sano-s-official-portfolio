@@ -20,7 +20,7 @@ export const ProjectDetail = () => {
           to="/projects"
           className="mb-8 inline-flex items-center gap-2 text-base font-semibold text-secondary transition-colors duration-200 hover:text-foreground md:text-lg"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft aria-hidden="true" size={16} />
           Back to Projects
         </Link>
 
@@ -51,24 +51,24 @@ export const ProjectDetail = () => {
             {project.devpostUrl ? (
               <a href={project.devpostUrl} target="_blank" rel="noreferrer" className="solid-btn">
                 Devpost
-                <ExternalLink className="ml-2 h-4 w-4" />
+                <ExternalLink aria-hidden="true" size={16} className="ml-2" />
               </a>
             ) : project.liveUrl ? (
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className="solid-btn">
                 {project.liveLabel ?? "Live Demo"}
-                <ExternalLink className="ml-2 h-4 w-4" />
+                <ExternalLink aria-hidden="true" size={16} className="ml-2" />
               </a>
             ) : null}
             {project.repoUrl && (
               <a href={project.repoUrl} target="_blank" rel="noreferrer" className="ghost-btn">
                 Source Code
-                <Github className="ml-2 h-4 w-4" />
+                <Github aria-hidden="true" size={16} className="ml-2" />
               </a>
             )}
             {project.hackathonUrl && (
               <a href={project.hackathonUrl} target="_blank" rel="noreferrer" className="ghost-btn">
                 Hackathon
-                <ExternalLink className="ml-2 h-4 w-4" />
+                <ExternalLink aria-hidden="true" size={16} className="ml-2" />
               </a>
             )}
           </div>
@@ -145,7 +145,7 @@ export const ProjectDetail = () => {
               <ul className="mt-4 space-y-2">
                 {project.techStack.map((tech) => (
                   <li key={tech.name} className="text-base text-secondary md:text-lg">
-                    {tech.icon} {tech.name}
+                    {tech.name}
                   </li>
                 ))}
               </ul>
