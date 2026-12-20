@@ -1,8 +1,8 @@
 export const skillCategories = [
   {
     title: "Backend and data",
-    proof: "SharijaVuba uses row-level locks, so two attendants never call the same rider",
-    skills: ["Node.js", "Express", "PostgreSQL", "REST APIs", "Concurrency control", "Data validation and migration with pandas"],
+    proof: "Row-level locks in SharijaVuba's queue",
+    skills: ["Node.js", "Express", "PostgreSQL", "REST APIs", "Concurrency control", "Data validation and migration with pandas and openpyxl"],
   },
   {
     title: "Embedded and hardware",
@@ -16,7 +16,7 @@ export const skillCategories = [
   },
   {
     title: "Infrastructure",
-    proof: "Own releases and monitoring at Uburiza Solution",
+    proof: "Owned releases and monitoring at Uburiza Solution",
     skills: ["AWS EC2", "Nginx", "Linux administration", "Git"],
   },
   {

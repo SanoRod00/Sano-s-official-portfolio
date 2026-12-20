@@ -12,11 +12,7 @@ export const About = () => (
         decoding="async"
       />
       <div className="about__text">
-        <p>
-          I'm a full-stack developer from Rwanda. I build React interfaces, the Node.js and
-          PostgreSQL backends behind them, and the data work around them, from first idea to
-          deployment.
-        </p>
+        <p>I take projects from first idea to deployment.</p>
         <p>
           Studying Software Engineering at African Leadership University, specialising in Machine
           Learning.

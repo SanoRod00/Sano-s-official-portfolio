@@ -5,7 +5,7 @@ export const SITE_URL = "https://sano-rodrigue-official-portfolio.vercel.app";
 
 const SITE_NAME = "Sano Rodrigue";
 
-const HEADLINE = "Full-stack developer for systems where the records have to be right";
+const HEADLINE = "Full-stack developer who stays with a problem until it works";
 
 const defaultImage = {
   image: "/share/home.jpg",
@@ -16,13 +16,13 @@ const pages = {
   "/": {
     title: `${SITE_NAME} | ${HEADLINE}`,
     description:
-      "I'm Sano Rodrigue, based in Rwanda. I work on queues, APIs and ERP data with React, Node.js, PostgreSQL and Python.",
+      "I'm Sano Rodrigue, based in Rwanda. I build web apps and backends with React, Node.js, PostgreSQL and Python, and I'm studying Machine Learning at African Leadership University.",
     ...defaultImage,
   },
   "/projects": {
     title: `Projects | ${SITE_NAME}`,
     description:
-      "Projects by Sano Rodrigue, from a hackathon-winning battery-swap queue to web apps and interface design.",
+      "Web apps, backends and interface design by Sano Rodrigue.",
     ...defaultImage,
   },
 };

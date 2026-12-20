@@ -14,6 +14,7 @@
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
   --color-positive: #16a34a;
+  --measure: 28.5rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-tag: 0.25rem;
   --radius-control: 0.5rem;
@@ -116,11 +117,11 @@
   }
 
   .section-spacing {
-    padding-block: 3.5rem;
+    padding-block: 4rem;
   }
 
   .section-title {
-    margin: 0 0 2rem;
+    margin: 0 0 1.5rem;
     font-size: 2rem;
     font-weight: 500;
     line-height: 1.15;
@@ -146,7 +147,7 @@
     grid-template-columns: 16rem minmax(0, 1fr);
     gap: 1rem 3rem;
     border-top: 1px solid var(--color-border);
-    padding-block: 2rem;
+    padding-block: 1.5rem;
   }
 
   .ledger__row--media {
@@ -168,7 +169,7 @@
   }
 
   .ledger__body {
-    max-width: 40rem;
+    max-width: var(--measure);
   }
 
   .ledger__body > * {
@@ -176,11 +177,11 @@
   }
 
   .ledger__body > * + * {
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
   }
 
   .ledger__row--compact {
-    padding-block: 1.5rem;
+    padding-block: 1rem;
   }
 
   .ledger__body h3 {
@@ -467,20 +468,6 @@
     margin: 0;
   }
 
-  .hero__log {
-    display: grid;
-    gap: 0.25rem;
-    margin: 0;
-    border-top: 1px solid var(--color-border);
-    padding: 1rem 0 0;
-    list-style: none;
-  }
-
-  .hero__log .log-line {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-  }
-
   /* --- Station board, the one bright element ------------------------------- */
 
   /* The board keeps its dark face in both themes, like the real station screen */
@@ -674,7 +661,7 @@
   }
 
   .lead-project__body > * + * {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
 
   .lead-project__body h3 {
@@ -726,7 +713,7 @@
 
   .about__text {
     display: grid;
-    max-width: 40rem;
+    max-width: var(--measure);
     gap: 1rem;
     font-size: 1.125rem;
     line-height: 1.75rem;
@@ -764,12 +751,12 @@
 
   .case-head {
     display: grid;
-    max-width: 48rem;
     gap: 1rem;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
   }
 
   .case-head p {
+    max-width: var(--measure);
     margin: 0;
   }
 
@@ -829,7 +816,7 @@
   }
 
   .case-body__main {
-    max-width: 44rem;
+    max-width: var(--measure);
   }
 
   .case-body p {
@@ -915,7 +902,7 @@
     }
 
     .section-spacing {
-      padding-block: 2.5rem;
+      padding-block: 3rem;
     }
 
     .section-title,
@@ -960,15 +947,6 @@
 
     .hero__subline {
       margin-block: 1rem 1.5rem;
-    }
-
-    .hero__log {
-      gap: 0.75rem;
-    }
-
-    .hero__log .log-line,
-    .hero__log .log-line > * {
-      display: block;
     }
 
     .board__bar,
@@ -1059,17 +1037,12 @@
     transform: scale(0.98);
   }
 
-  .hero__main > *,
-  .hero__log {
+  .hero__main > * {
     animation: rise 400ms var(--ease) backwards;
   }
 
   .hero__visual {
     animation-delay: 60ms;
-  }
-
-  .hero__log {
-    animation-delay: 120ms;
   }
 
   .site-nav__menu,

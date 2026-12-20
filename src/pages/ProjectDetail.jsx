@@ -99,10 +99,12 @@ export const ProjectDetail = () => {
               </section>
             )}
 
-            <section>
-              <h2>Results</h2>
-              <p>{project.results}</p>
-            </section>
+            {project.results && (
+              <section>
+                <h2>Results</h2>
+                <p>{project.results}</p>
+              </section>
+            )}
 
             {project.nextSteps && (
               <section>

@@ -4,7 +4,7 @@ export const Contact = () => (
   <section id="contact" className="section-shell section-spacing">
     <h2 className="section-title">Contact</h2>
     <p className="contact__text">
-      Have a project or a role in mind? Email me or write to me on LinkedIn.
+      Have a project or a role in mind?
     </p>
     <div className="btn-row">
       <a href="mailto:sanorodrigue8@gmail.com" className="btn btn--primary">

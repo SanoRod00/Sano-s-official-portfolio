@@ -39,9 +39,9 @@ Email: sanorodrigue8@gmail.com
   - Wrote Functional Requirements Documents for Website, CRM and Sales modules.
   - Traced a VAT misconfiguration that overstated one client's ledger by about
     9.9M RWF and wrote up the fix.
-- Web Developer, Uburiza Solution, Remote, Jan 2026 to Present
-  - Develop and deploy production React, Node.js and PostgreSQL applications.
-  - Own releases, monitoring and iterative improvements.
+- Web Developer, Uburiza Solution, Remote, Jan 2026 to [end month to confirm]
+  - Developed and deployed production React, Node.js and PostgreSQL applications.
+  - Owned releases, monitoring and iterative improvements.
 - ICT Instructor, Bridge TVET Program, Kigali, Mar 2026 to May 2026
   - Built the Level 5 Computer Systems and Architecture curriculum (hardware, PCB basics, PLC logic).
   - Designed embedded systems teaching with a PCB-first approach.
@@ -65,9 +65,9 @@ Email: sanorodrigue8@gmail.com
 - AI and automation: LLM APIs, n8n workflows, Edge AI coursework
 - Infrastructure: AWS EC2, Nginx, Linux administration, Git
 
-## Hero log lines (real dates only)
-- 2026-08-28: first place, EjoLabs STP'26 hackathon, SharijaVuba
-- 2026-07 to 2026-10: traced a VAT error that overstated a ledger by about 9.9M RWF, GlobX
+## Hero
+- Headline: Full-stack developer who stays with a problem until it works
+- Do not use the words committed, dedicated, passionate or hardworking.
 
 ## Not to claim
 - Years of experience, reply times, or ORISHA as finished. ORISHA crypto payments,

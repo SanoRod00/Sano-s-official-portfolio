@@ -18,7 +18,7 @@ export const Projects = () => (
       <img
         className="lead-project__image"
         src={leadProject.heroImage}
-        alt={leadProject.previewImageAlt}
+        alt={leadProject.heroImageAlt}
         width="1877"
         height="1173"
         loading="lazy"
@@ -27,8 +27,8 @@ export const Projects = () => (
       <div className="lead-project__body">
         <h3>{leadProject.title}</h3>
         <LogLine date={leadProject.date} text={leadProject.event} />
-        <p className="lead-project__outcome">{leadProject.previewOutcome}</p>
-        <p className="ledger__note">{leadProject.role}</p>
+        <p className="lead-project__outcome">{leadProject.description}</p>
+        <p className="ledger__note">{leadProject.cardRole}</p>
         <Stack items={leadProject.categories} />
         <span className="read-more">
           Read case study <ArrowUpRight aria-hidden="true" size={16} />
@@ -38,7 +38,7 @@ export const Projects = () => (
 
     <ul className="ledger">
       {featuredProjects.map((project) => (
-        <ProjectRow key={project.id} project={project} text={project.previewOutcome} />
+        <ProjectRow key={project.id} project={project} text={project.description} />
       ))}
     </ul>
 

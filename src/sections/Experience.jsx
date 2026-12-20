@@ -6,32 +6,26 @@ const roles = [
     location: "Odoo Silver Partner, Kigali",
     dates: "2026-07 to 2026-10",
     bullets: [
-      "Worked on the Odoo technical track: Python, PostgreSQL, the Odoo ORM and module structure.",
-      "Migrated 9,000+ records into Odoo Accounting for hotel and logistics clients, covering customer invoices, vendor bills and contacts. Used Python, pandas and openpyxl to clean, validate and map CSV and Excel files to Odoo's data model. Imports are idempotent, so re-runs are safe.",
-      "Diagnosed failed imports at the data model level: field mapping, many2one matching on partners and accounts, duplicate partner records, VAT included in prices or added on top, and date formats.",
-      "Traced a VAT misconfiguration that overstated one client's ledger by about 9.9M RWF and wrote up the fix.",
-      "Designed a FICA/KYC compliance module for Odoo, with data models, a verification workflow and security rules. This is a design only, not a built module.",
-      "Wrote Functional Requirements Documents that scoped the Website, CRM and Sales modules for clients.",
+      "Migrated 9,000+ records into Odoo with Python and pandas",
+      "Diagnosed failed imports and a VAT error of about 9.9M RWF",
+      "Designed a FICA/KYC module (design only) and scoped others",
     ],
   },
   {
     title: "Web Developer, Uburiza Solution",
     location: "Remote",
-    dates: "2026-01 to present",
-    bullets: [
-      "Develop and deploy React, Node.js and PostgreSQL applications that run in production.",
-      "Own releases, monitoring and ongoing improvements.",
-    ],
+    // Do not publish until the end month is confirmed
+    dates: "2026-01 to [end month]",
+    bullets: ["Built production web apps with React, Node.js and PostgreSQL"],
   },
   {
     title: "ICT Instructor, Bridge TVET Program",
     location: "Kigali",
     dates: "2026-03 to 2026-05",
     bullets: [
-      "Built the Level 5 Computer Systems and Architecture curriculum, covering hardware, PCB basics and PLC logic.",
-      "Designed embedded systems teaching with a PCB-first approach.",
-      "Authored national practical exam materials, including a smart irrigation task.",
-      "Taught PLC ladder logic to students with no technical background.",
+      "Built the Level 5 Computer Systems and Architecture curriculum",
+      "Wrote national exam materials, including a smart irrigation task",
+      "Taught PLC ladder logic to students with no technical background",
     ],
   },
 ];
@@ -60,9 +54,10 @@ export const Experience = () => (
         </div>
         <div className="ledger__body">
           <ul className="ledger__list">
-            <li>African Leadership University, Kigali: BSc Software Engineering, expected May 2028</li>
-            <li>Rwanda Advanced Certificate of Education, 2024 (Mathematics, Computer Science, Economics), Rwamagana Leaders' School</li>
-            <li>Certifications: Full Stack Web Development Level 2 (Tech Tonic Africa); Pathway Foundations (ALX)</li>
+            <li>BSc Software Engineering, African Leadership University, expected May 2028</li>
+            <li>Rwanda Advanced Certificate of Education in Mathematics, Computer Science and Economics, Rwamagana Leaders' School, 2024</li>
+            <li>Full Stack Web Development Level 2, Tech Tonic Africa</li>
+            <li>Pathway Foundations, ALX</li>
           </ul>
         </div>
       </li>
@@ -72,8 +67,8 @@ export const Experience = () => (
         </div>
         <div className="ledger__body">
           <ul className="ledger__list">
-            <li>Technical Lead, CFA Institute Research Challenge, ALU team, 2026 to 2027 (3-statement model, DCF and comparables valuation)</li>
-            <li>Proposed embedded systems workshops for students in Ngoma district (Millennium Fellowship application)</li>
+            <li>Technical Lead, ALU team, CFA Institute Research Challenge, 2026 to 2027: 3-statement model, DCF and comparables valuation</li>
+            <li>Proposed embedded systems workshops in Ngoma district, in a Millennium Fellowship application</li>
           </ul>
         </div>
       </li>
