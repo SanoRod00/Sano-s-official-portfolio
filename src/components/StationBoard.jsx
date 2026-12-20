@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Status } from "@/components/Status";
 
 /*
  * SharijaVuba's station board with sample riders. In the real service each press
@@ -35,7 +36,7 @@ export const StationBoard = () => {
     <div className="board" role="group" aria-label="SharijaVuba station board, sample data">
       <div className="board__bar">
         <p>SharijaVuba, Kicukiro station</p>
-        <span className="board__sample">Sample data</span>
+        <Status>Sample data</Status>
       </div>
 
       <div className="board__calls" aria-live="polite">
@@ -43,7 +44,7 @@ export const StationBoard = () => {
           <div className="board__call" key={index}>
             <p>Attendant {index + 1}</p>
             <span className="plate" key={rider.place}>{rider.plate}</span>
-            <p className="board__status">Called {clock(round)}</p>
+            <Status tone="built">Called {clock(round)}</Status>
           </div>
         ))}
       </div>

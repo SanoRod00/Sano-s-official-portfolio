@@ -5,7 +5,7 @@ export const projects = [
     title: "VisitX",
     date: "2026-12",
     event: "Built for the Workpeg Kigali Tourism Hackathon",
-    statusBadge: "Prototype",
+    status: "Prototype",
     role:
       "Backend, live sync, audio guide and most of the Studio. Teta Aline designed and built the original visitor app screens; I later reworked them for phones. Built with AI coding tools (Claude Code and Codex) that I directed, reviewed and tested.",
     cardRole: "Backend, live sync, audio guide, most of the Studio. With Teta Aline.",
@@ -123,7 +123,7 @@ export const projects = [
     previewOutcome:
       "Connects Deaf, Blind and hearing users in one live call",
     hackathonUrl: "https://codextreme26.devpost.com/",
-    statusBadge: "In development",
+    status: "In development",
     role: "Project Lead and Co-Founder",
     tagline: "One video call that Deaf, Blind and hearing people can all follow",
     description:

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { LogLine } from "@/components/LogLine";
+import { Status } from "@/components/Status";
 import { Stack } from "@/components/Stack";
 
 /* One project as a ledger entry: name and date, what it does, then its own image */
@@ -15,12 +16,12 @@ export const ProjectRow = ({ project, text, titleTag = "h3" }) => {
         <div className="ledger__head">
           <Heading>{project.title}</Heading>
           <LogLine date={project.date} text={project.event} />
+          {project.status ? <Status>{project.status}</Status> : null}
         </div>
         <div className="ledger__body">
           <p>{text}</p>
           {project.role ? <p className="ledger__note">{project.cardRole ?? project.role}</p> : null}
           <Stack items={project.categories} />
-          {project.statusBadge ? <span className="badge">{project.statusBadge}</span> : null}
         </div>
         {project.heroImage ? (
           <img

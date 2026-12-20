@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { projects } from "@/data/projects";
 import { LogLine } from "@/components/LogLine";
+import { Status } from "@/components/Status";
 import { SEO } from "@/components/SEO";
 
 export const ProjectDetail = () => {
@@ -23,11 +24,11 @@ export const ProjectDetail = () => {
         </Link>
 
         <header className="case-head">
-          <div className="case-head__title">
+          <div>
             <h1 className="page-title">{project.title}</h1>
-            {project.statusBadge && <span className="badge">{project.statusBadge}</span>}
+            <LogLine date={project.date} text={project.event} />
+            {project.status && <Status>{project.status}</Status>}
           </div>
-          <LogLine date={project.date} text={project.event} />
           <p className="case-head__tagline">{project.tagline}</p>
           {project.role && <p>{project.role}</p>}
 
@@ -116,20 +117,19 @@ export const ProjectDetail = () => {
           <aside className="case-body__aside">
             <section>
               <h2>Features</h2>
+              {project.plannedFeatures && <h3><Status tone="built">Built</Status></h3>}
               <ul>
                 {project.features.map((feature) => <li key={feature}>{feature}</li>)}
               </ul>
+              {project.plannedFeatures && (
+                <>
+                  <h3><Status tone="planned">Planned</Status></h3>
+                  <ul>
+                    {project.plannedFeatures.map((feature) => <li key={feature}>{feature}</li>)}
+                  </ul>
+                </>
+              )}
             </section>
-
-            {project.plannedFeatures && (
-              <section>
-                <h2>Planned</h2>
-                <p>Not built yet</p>
-                <ul>
-                  {project.plannedFeatures.map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-              </section>
-            )}
 
             <section>
               <h2>Tech stack</h2>

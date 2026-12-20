@@ -13,6 +13,7 @@
   --color-border: color-mix(in srgb, #1f1b16 10%, transparent);
   --color-primary: #15803d;
   --color-primary-foreground: #ffffff;
+  --color-positive: #16a34a;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-tag: 0.25rem;
   --radius-control: 0.5rem;
@@ -36,6 +37,7 @@
     --color-border: color-mix(in srgb, #efe9de 10%, transparent);
     --color-primary: #4cc38a;
     --color-primary-foreground: #12110f;
+    --color-positive: #4cc38a;
   }
 
   html {
@@ -258,6 +260,42 @@
     color: var(--color-muted);
   }
 
+  /* --- Status: quiet text, one style everywhere ---------------------------- */
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A dot appears only where its colour separates two states */
+  .status--built::before,
+  .status--planned::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-positive);
+    content: "";
+  }
+
+  .status--planned::before {
+    background: var(--color-muted);
+  }
+
+  .board .status {
+    color: var(--board-dim);
+  }
+
+  .board .status--built::before {
+    background: var(--board-go);
+  }
+
   /* --- Buttons -------------------------------------------------------------- */
 
   .btn {
@@ -476,14 +514,6 @@
     font-weight: 500;
   }
 
-  .board__sample {
-    border: 1px solid var(--board-line);
-    border-radius: var(--radius-tag);
-    padding: 0 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1.5rem;
-  }
-
   .board__calls {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -505,26 +535,6 @@
   .board__call p {
     margin: 0;
     color: var(--board-dim);
-  }
-
-  .board__status {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .board__call .board__status {
-    color: var(--board-go);
-  }
-
-  .board__status::before {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: currentColor;
-    content: "";
   }
 
   /* A pressed metal number plate: rim, two bolts, stamped letters */
@@ -763,27 +773,10 @@
     margin: 0;
   }
 
-  .case-head__title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
   .case-head__tagline {
     color: var(--color-secondary);
     font-size: 1.125rem;
     line-height: 1.75rem;
-  }
-
-  .badge {
-    border-radius: var(--radius-tag);
-    display: inline-block;
-    border: 1px solid var(--color-border);
-    background: var(--color-surface-muted);
-    padding: 0 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1.5rem;
   }
 
   .case-image {
@@ -817,6 +810,18 @@
     font-size: 1.25rem;
     font-weight: 500;
     line-height: 1.75rem;
+  }
+
+  .case-body h3 {
+    margin: 0 0 0.5rem;
+  }
+
+  .case-body ul + h3 {
+    margin-top: 1.5rem;
+  }
+
+  .case-head .log-line {
+    margin-top: 0.5rem;
   }
 
   .case-body section + section {
@@ -856,11 +861,6 @@
   .case-body__aside section + section {
     border-top: 1px solid var(--color-border);
     padding-top: 2rem;
-  }
-
-  .case-body__aside p {
-    margin-bottom: 0.75rem;
-    font-size: 0.875rem;
   }
 
   /* --- Footer --------------------------------------------------------------- */
