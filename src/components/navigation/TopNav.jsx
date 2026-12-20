@@ -77,8 +77,8 @@ export const TopNav = () => {
       <div
         className={`mx-auto flex w-full max-w-5xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-300 md:px-4 ${
           isScrolled
-            ? "border-border/70 bg-surface/90 shadow-[0_12px_30px_-20px_rgba(26,23,20,0.55)] backdrop-blur-md"
-            : "border-border/40 bg-surface/70 backdrop-blur-sm"
+            ? "border-border bg-surface shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+            : "border-transparent bg-background"
         }`}
       >
         <Link
@@ -99,7 +99,7 @@ export const TopNav = () => {
                 className={`rounded-full px-3 py-1 text-sm tracking-[0.01em] transition-colors duration-200 ${
                   isActive
                     ? "font-bold text-foreground"
-                    : "font-medium text-muted hover:text-foreground"
+                    : "font-medium text-secondary hover:text-foreground"
                 }`}
               >
                 {item.label}
@@ -113,7 +113,7 @@ export const TopNav = () => {
             type="button"
             aria-label="Toggle color theme"
             onClick={() => setTheme((curr) => (curr === "dark" ? "light" : "dark"))}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all duration-200 hover:bg-surface-muted hover:text-primary"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all duration-200 hover:bg-surface-muted"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -135,13 +135,13 @@ export const TopNav = () => {
       </div>
 
       {isOpen ? (
-        <nav className="mx-auto mt-2 flex w-full max-w-5xl flex-col gap-1 rounded-3xl border border-border/60 bg-surface/95 p-3 shadow-[0_18px_40px_-28px_rgba(26,23,20,0.6)] backdrop-blur md:hidden">
+        <nav className="mx-auto mt-2 flex w-full max-w-5xl flex-col gap-1 rounded-3xl border border-border bg-surface p-3 shadow-[0_8px_24px_rgba(0,0,0,0.06)] md:hidden">
           {navItems.map((item) => (
             <Link
               key={item.id}
               to={toSection(item.id)}
               onClick={() => setIsOpen(false)}
-              className="rounded-lg px-2 py-3 text-base font-medium text-foreground transition-colors duration-200 hover:text-primary"
+              className="rounded-lg px-2 py-3 text-base font-medium text-foreground transition-colors duration-200"
             >
               {item.label}
             </Link>

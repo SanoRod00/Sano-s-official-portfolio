@@ -37,7 +37,7 @@ export const Contact = () => {
         >
           <p className="section-label">Get In Touch</p>
           <h2 className="section-title">Contact Me</h2>
-          <p className="mt-4 text-base text-muted md:text-lg">
+          <p className="mt-4 text-base text-secondary md:text-lg">
             Have a project in mind or just want to talk? I reply within 24 hours.
           </p>
         </motion.header>
@@ -56,7 +56,7 @@ export const Contact = () => {
                 href={item.href}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                className="inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 text-base font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary md:text-lg"
+                className="inline-flex items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 text-base font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-muted md:text-lg"
               >
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <item.icon className="h-4 w-4" />
@@ -79,15 +79,15 @@ export const Contact = () => {
               <Clock3 className="h-4 w-4" />
             </div>
             <h3 className="text-xl font-bold">Fast Response</h3>
-            <p className="mt-2 text-sm text-muted md:text-base">Typically within 24 hours.</p>
+            <p className="mt-2 text-sm text-secondary md:text-base">Typically within 24 hours.</p>
           </motion.article>
 
           <motion.article className="soft-card hover-lift p-6 text-left" variants={fadeUp}>
-            <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-accent">
+            <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-primary">
               <MessageCircle className="h-4 w-4" />
             </div>
             <h3 className="text-xl font-bold">Clear Communication</h3>
-            <p className="mt-2 text-sm text-muted md:text-base">I keep you updated throughout and deliver exactly what we agreed on.</p>
+            <p className="mt-2 text-sm text-secondary md:text-base">I keep you updated throughout and deliver exactly what we agreed on.</p>
           </motion.article>
         </motion.div>
       </div>

@@ -50,13 +50,11 @@ export const ProjectsPage = () => {
                   decoding="async"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/10 to-transparent" />
-
                 <div className="absolute left-4 top-4 flex flex-wrap gap-2">
                   {project.categories.slice(0, 2).map((cat) => (
                     <span
                       key={cat}
-                      className="rounded-full border border-white/30 bg-black/45 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm"
+                      className="rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-semibold text-foreground"
                     >
                       {cat}
                     </span>
@@ -64,8 +62,7 @@ export const ProjectsPage = () => {
                 </div>
 
                 {project.statusBadge && (
-                  <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-[11px] font-semibold text-amber-950">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-950" />
+                  <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-[11px] font-semibold text-foreground">
                     {project.statusBadge}
                   </span>
                 )}
@@ -81,25 +78,25 @@ export const ProjectsPage = () => {
 
                     <div className="mt-2 flex flex-wrap gap-2">
                       {project.hackathonLabel && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/10 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
                           🏆 {project.hackathonLabel}
                         </span>
                       )}
                       {project.role && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-1 text-[11px] font-medium text-muted">
-                          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                           {project.cardRole ?? project.role}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface-muted text-primary transition-all duration-300 group-hover:rotate-45 group-hover:border-primary/50 group-hover:bg-primary group-hover:text-primary-foreground">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-secondary transition-all duration-300 group-hover:rotate-45">
                     <ArrowUpRight className="h-4 w-4" />
                   </div>
                 </div>
 
-                <p className="line-clamp-2 text-sm leading-relaxed text-muted">
+                <p className="line-clamp-2 text-sm leading-relaxed text-secondary">
                   {project.description}
                 </p>
 

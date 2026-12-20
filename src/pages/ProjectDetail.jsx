@@ -18,7 +18,7 @@ export const ProjectDetail = () => {
       <article className="section-shell section-spacing">
         <Link
           to="/projects"
-          className="mb-8 inline-flex items-center gap-2 text-base font-semibold text-muted transition-colors duration-200 hover:text-foreground md:text-lg"
+          className="mb-8 inline-flex items-center gap-2 text-base font-semibold text-secondary transition-colors duration-200 hover:text-foreground md:text-lg"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Projects
@@ -29,23 +29,23 @@ export const ProjectDetail = () => {
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{project.title}</h1>
             {project.statusBadge && (
-              <span className="rounded-full border border-amber-400 bg-amber-300 px-3 py-1 text-sm font-semibold text-amber-950">
+              <span className="rounded-full border border-border bg-surface px-3 py-1 text-sm font-semibold text-foreground">
                 {project.statusBadge}
               </span>
             )}
           </div>
 
           {project.hackathonLabel && (
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary/80">
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">
               {project.hackathonLabel}
             </p>
           )}
 
           {project.role && (
-            <p className="text-base text-muted">Role: <span className="font-semibold text-foreground">{project.role}</span></p>
+            <p className="text-base text-secondary">Role: <span className="font-semibold text-foreground">{project.role}</span></p>
           )}
 
-          <p className="text-lg leading-relaxed text-muted md:text-2xl">{project.tagline}</p>
+          <p className="text-lg leading-relaxed text-secondary md:text-2xl">{project.tagline}</p>
 
           <div className="flex flex-wrap gap-3 pt-2">
             {project.devpostUrl ? (
@@ -108,15 +108,15 @@ export const ProjectDetail = () => {
         <div className="grid gap-8 lg:grid-cols-[1fr_0.95fr]">
           <section className="reveal soft-card p-6 md:p-8" style={{ animationDelay: "100ms" }}>
             <h2 className="text-2xl font-bold md:text-3xl">Problem</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{project.problem}</p>
+            <p className="mt-4 text-base leading-relaxed text-secondary md:text-lg">{project.problem}</p>
 
             <h2 className="mt-8 text-2xl font-bold md:text-3xl">Solution</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{project.solution}</p>
+            <p className="mt-4 text-base leading-relaxed text-secondary md:text-lg">{project.solution}</p>
 
             {project.howItWorks && (
               <>
                 <h2 className="mt-8 text-2xl font-bold md:text-3xl">How it works</h2>
-                <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed text-muted md:text-lg">
+                <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-relaxed text-secondary md:text-lg">
                   {project.howItWorks.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -125,12 +125,12 @@ export const ProjectDetail = () => {
             )}
 
             <h2 className="mt-8 text-2xl font-bold md:text-3xl">Results</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{project.results}</p>
+            <p className="mt-4 text-base leading-relaxed text-secondary md:text-lg">{project.results}</p>
 
             {project.nextSteps && (
               <>
                 <h2 className="mt-8 text-2xl font-bold md:text-3xl">What's next</h2>
-                <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-muted md:text-lg">
+                <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-secondary md:text-lg">
                   {project.nextSteps.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -144,7 +144,7 @@ export const ProjectDetail = () => {
               <h3 className="text-xl font-bold md:text-2xl">Tech Stack</h3>
               <ul className="mt-4 space-y-2">
                 {project.techStack.map((tech) => (
-                  <li key={tech.name} className="text-base text-muted md:text-lg">
+                  <li key={tech.name} className="text-base text-secondary md:text-lg">
                     {tech.icon} {tech.name}
                   </li>
                 ))}
@@ -155,7 +155,7 @@ export const ProjectDetail = () => {
               <h3 className="text-xl font-bold md:text-2xl">Key Features</h3>
               <ul className="mt-4 space-y-2">
                 {project.features.map((feature) => (
-                  <li key={feature} className="text-base text-muted md:text-lg">
+                  <li key={feature} className="text-base text-secondary md:text-lg">
                     • {feature}
                   </li>
                 ))}

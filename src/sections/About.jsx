@@ -85,7 +85,7 @@ export const About = () => {
             ))}
           </div>
 
-          <motion.p className="text-lg leading-relaxed text-muted md:text-xl" variants={fadeUp}>
+          <motion.p className="text-lg leading-relaxed text-secondary md:text-xl" variants={fadeUp}>
             Fullstack engineer from Kigali, Rwanda. I design intuitive interfaces, build scalable backends, and ship complete products, from idea to deployment.
           </motion.p>
         </motion.div>
