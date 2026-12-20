@@ -1,5 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import { LogLine } from "@/components/LogLine";
+import { StationBoard } from "@/components/StationBoard";
 
 const results = [
   { date: "2026-08-28", text: "First place, EjoLabs STP'26 hackathon, SharijaVuba" },
@@ -29,14 +30,11 @@ export const Hero = () => (
       </div>
 
       <figure className="hero__visual">
-        <img
-          src="/projects/sharijavuba.png"
-          alt="SharijaVuba rider queue and station dashboard interfaces"
-          width="1877"
-          height="1173"
-          fetchPriority="high"
-          decoding="async"
-        />
+        <StationBoard />
+        <figcaption className="hero__caption">
+          Two presses, two different riders. Each press locks the rider it picks in PostgreSQL, so
+          nobody is called twice.
+        </figcaption>
       </figure>
     </div>
 
